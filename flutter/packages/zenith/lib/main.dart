@@ -21,7 +21,6 @@ import 'package:zenith/responsive.dart';
 import 'package:zenith/router.dart';
 import 'package:zenith/theme.dart';
 import 'package:zenith/themes.dart';
-import 'package:zenith/updater.dart';
 import 'package:zenith/window.dart';
 
 final _authStateProvider = StateProvider((ref) => false);
@@ -221,33 +220,11 @@ class _ZenithAppState extends ConsumerState<ZenithApp> {
 }
 
 @RoutePage()
-class MainScreen extends ConsumerStatefulWidget {
+class MainScreen extends ConsumerWidget {
   const MainScreen({super.key});
 
   @override
-  ConsumerState<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends ConsumerState<MainScreen> {
-  final _updater = Updater();
-
-  @override
-  void initState() {
-    super.initState();
-    if (kReleaseMode && ref.read(enableUpdatesCheck)) {
-      _checkForUpdates();
-    }
-  }
-
-  Future<void> _checkForUpdates() async {
-    final update = await _updater.checkForUpdates();
-    if (update != null && context.mounted) {
-      await update.install();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final desktop = MediaQuery.of(context).size.width > 960;
 
     void onLogout() {

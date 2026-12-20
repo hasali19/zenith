@@ -2,7 +2,6 @@ package dev.hasali.zenith
 
 import android.app.Activity
 import android.app.PictureInPictureParams
-import android.content.ComponentName
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
@@ -32,7 +31,6 @@ import java.util.UUID
 
 class MainActivity : FlutterActivity() {
 
-    private lateinit var updaterChannel: MethodChannel
     private lateinit var platformChannel: MethodChannel
     private lateinit var downloaderChannel: MethodChannel
 
@@ -43,7 +41,6 @@ class MainActivity : FlutterActivity() {
         mutableMapOf<Int, (resultCode: Int, data: Intent?) -> Unit>()
 
     object Channels {
-        const val UPDATER = "zenith.hasali.dev/updater"
         const val PLATFORM = "zenith.hasali.dev/platform"
         const val DOWNLOADER = "zenith.hasali.dev/downloader"
     }
@@ -57,10 +54,6 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
 
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-
-        updaterChannel = MethodChannel(messenger, Channels.UPDATER).also {
-            it.setMethodCallHandler(::handleUpdaterMethodCall)
-        }
 
         platformChannel = MethodChannel(messenger, Channels.PLATFORM).also {
             it.setMethodCallHandler(::handlePlatformMethodCall)
@@ -82,24 +75,6 @@ class MainActivity : FlutterActivity() {
                 )
             )
             insets
-        }
-    }
-
-    private fun handleUpdaterMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        when (call.method) {
-            "installWithLuna" -> {
-                val intent = Intent().apply {
-                    component =
-                        ComponentName("dev.hasali.luna", "dev.hasali.luna.InAppUpdateActivity")
-                    putExtra("packageName", packageName)
-                }
-
-                startActivityForResult(intent) { _, _ ->
-                    result.success(Unit)
-                }
-            }
-
-            else -> result.notImplemented()
         }
     }
 

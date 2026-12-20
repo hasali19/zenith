@@ -59,12 +59,6 @@ final activeServerProvider = Provider((ref) {
   return null;
 });
 
-final enableUpdatesCheck = createPrefProvider<bool>(
-  prefs: (ref) => ref.watch(preferencesProvider),
-  prefKey: 'enableUpdatesCheck',
-  defaultValue: true,
-);
-
 enum AppThemeMode { light, dark, system }
 
 extension AppThemeModeExt on AppThemeMode {

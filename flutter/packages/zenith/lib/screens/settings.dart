@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:zenith/build_info.dart';
 import 'package:zenith/preferences.dart';
 import 'package:zenith/responsive.dart';
 import 'package:zenith/router.dart';
-import 'package:zenith/updater.dart';
 
 @RoutePage()
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -17,8 +17,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  final _updater = Updater();
-
   String? _version;
   String? _buildNumber;
 
@@ -37,26 +35,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         }
       });
     }();
-  }
-
-  Future<void> _checkForUpdates(BuildContext context) async {
-    final update = await _updater.checkForUpdates();
-    if (!context.mounted) return;
-    if (update != null) {
-      await update.install();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('No updates available'),
-          action: SnackBarAction(
-            label: 'OK',
-            onPressed: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            },
-          ),
-        ),
-      );
-    }
   }
 
   @override
@@ -262,33 +240,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   title: const Text('Build number'),
                   subtitle: Text(_buildNumber!),
                 ),
-              if (Updater.revision != null)
+              if (buildRevision != null)
                 ListTile(
                   title: const Text('Commit'),
-                  subtitle: Text(Updater.revision ?? 'Unknown'),
-                ),
-              if (!kIsWeb)
-                CheckboxListTile(
-                  title: const Text('Auto update check'),
-                  subtitle: const Text(
-                    'Notify if an update is available on startup',
-                  ),
-                  value: ref.watch(enableUpdatesCheck),
-                  onChanged: (value) {
-                    if (value != null) {
-                      ref.read(enableUpdatesCheck.notifier).update(value);
-                    }
-                  },
-                ),
-              if (!kIsWeb)
-                ListTile(
-                  title: const Text('Check for updates'),
-                  subtitle: const Text(
-                    'Check immediately for available updates',
-                  ),
-                  onTap: () {
-                    _checkForUpdates(context);
-                  },
+                  subtitle: Text(buildRevision!),
                 ),
             ]),
           ),

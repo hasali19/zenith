@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:zenith/updater.dart';
+import 'package:zenith/build_info.dart';
 
 Dio createDioClient(
   String baseUrl,
@@ -21,7 +21,7 @@ Dio createDioClient(
       headers: {
         if (!kIsWeb)
           'User-Agent':
-              'Flutter ${Platform.operatingSystem} ${packageInfo.buildNumber}/${Updater.revision?.substring(0, 7)}',
+              'Flutter ${Platform.operatingSystem} ${packageInfo.buildNumber}/${buildRevision?.substring(0, 7)}',
       },
       listFormat: ListFormat.multiCompatible,
     ),
