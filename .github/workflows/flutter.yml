@@ -9,7 +9,7 @@ on:
     branches:
       - "**"
     tags-ignore:
-      - "*/latest"
+      - "**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -89,7 +89,7 @@ jobs:
         with:
           name: zenith-flutter-linux
           path: flutter/packages/zenith/build/linux/x64/release/bundle
-  
+
   build_flatpak:
     runs-on: ubuntu-latest
     container:
@@ -103,7 +103,7 @@ jobs:
         with:
           name: zenith-flutter-linux
           path: flutter/flatpak/zenith-flutter-linux
-      
+
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: zenith.flatpak
