@@ -323,6 +323,8 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs:
       - check_generated_code
@@ -332,17 +334,13 @@ jobs:
       - build_web
       # - build_windows
       # - build_flion
-    concurrency:
-      group: flutter-release
-      cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
-
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - run: |
+      - name: Prepare artifacts
+        run: |
           ls -R artifacts
           mkdir release_artifacts
 
@@ -377,10 +375,12 @@ jobs:
           echo "Preparing flatpak"
           cp artifacts/zenith-x86_64.flatpak/zenith.flatpak release_artifacts/zenith.flatpak
 
-      - uses: "marvinpinto/action-automatic-releases@latest"
-        with:
-          repo_token: "${{ secrets.CR_PAT }}"
-          automatic_release_tag: "flutter/latest"
-          prerelease: false
-          title: "Flutter Client - Latest Build"
-          files: release_artifacts/*
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "client/v$GITHUB_RUN_NUMBER" release_artifacts/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Client - v$GITHUB_RUN_NUMBER" \
+            --generate-notes
