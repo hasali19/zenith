@@ -88,7 +88,7 @@ abstract class _$VideoPlayerViewController
   FutureOr<VideoPlayerState> build(int id);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<VideoPlayerState>, VideoPlayerState>;
     final element =
@@ -99,6 +99,6 @@ abstract class _$VideoPlayerViewController
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

@@ -105,7 +105,7 @@ abstract class CastApi {
 
   // RemoteMediaClient
 
-  @async
+  @asyncCallback
   void load(MediaLoadRequestData loadRequestData);
   void setActiveMediaTracks(List<int> trackIds);
   void play();
@@ -114,7 +114,7 @@ abstract class CastApi {
   void queueNext();
   void queuePrev();
   void setPlaybackRate(double playbackRate);
-  @async
+  @asyncCallback
   void sendMessage(String namespace, String message);
   void stop();
 }
@@ -136,10 +136,13 @@ class MediaStatus {
 abstract class CastEventsApi {
   // MediaRouter
 
+  @asyncCallback
   void onRoutesChanged(List<MediaRoute> routes);
 
   // RemoteMediaClient
 
+  @asyncCallback
   void onStatusUpdated(MediaStatus? status);
+  @asyncCallback
   void onMediaInfoUpdated(MediaInfo? info);
 }

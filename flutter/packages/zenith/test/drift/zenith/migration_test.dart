@@ -3,7 +3,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:zenith/database/database.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
@@ -12,6 +13,8 @@ import 'generated/schema_v2.dart' as v2;
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late SchemaVerifier verifier;
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   setUpAll(() {
     verifier = SchemaVerifier(GeneratedHelper());

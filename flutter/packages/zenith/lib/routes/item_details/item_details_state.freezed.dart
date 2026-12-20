@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'item_details_state.dart';
@@ -9,6 +9,7 @@ part of 'item_details_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ItemDetailsStateCopyWith<ItemDetailsState> get copyWith => _$ItemDetailsStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemDetailsState&&(identical(other.item, item) || other.item == item)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.seasons, seasons)&&(identical(other.playable, playable) || other.playable == playable)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.durationText, durationText) || other.durationText == durationText)&&const DeepCollectionEquality().equals(other.downloadedFile, downloadedFile));
+  final _this = this as ItemDetailsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemDetailsState&&(identical(other.item, _this.item) || other.item == _this.item)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.backdrop, _this.backdrop) || other.backdrop == _this.backdrop)&&const DeepCollectionEquality().equals(other.seasons, _this.seasons)&&(identical(other.playable, _this.playable) || other.playable == _this.playable)&&(identical(other.isWatched, _this.isWatched) || other.isWatched == _this.isWatched)&&(identical(other.durationText, _this.durationText) || other.durationText == _this.durationText)&&const DeepCollectionEquality().equals(other.downloadedFile, _this.downloadedFile));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,item,poster,backdrop,const DeepCollectionEquality().hash(seasons),playable,isWatched,durationText,const DeepCollectionEquality().hash(downloadedFile));
+int get hashCode {
+  final _this = this as ItemDetailsState;
+  return Object.hash(runtimeType,_this.item,_this.poster,_this.backdrop,const DeepCollectionEquality().hash(_this.seasons),_this.playable,_this.isWatched,_this.durationText,const DeepCollectionEquality().hash(_this.downloadedFile));
+}
 
 @override
 String toString() {
-  return 'ItemDetailsState(item: $item, poster: $poster, backdrop: $backdrop, seasons: $seasons, playable: $playable, isWatched: $isWatched, durationText: $durationText, downloadedFile: $downloadedFile)';
+  final _this = this as ItemDetailsState;
+  return 'ItemDetailsState(item: ${_this.item}, poster: ${_this.poster}, backdrop: ${_this.backdrop}, seasons: ${_this.seasons}, playable: ${_this.playable}, isWatched: ${_this.isWatched}, durationText: ${_this.durationText}, downloadedFile: ${_this.downloadedFile})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ItemDetailsStateCopyWithImpl<$Res>
 /// Create a copy of ItemDetailsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? poster = freezed,Object? backdrop = freezed,Object? seasons = null,Object? playable = freezed,Object? isWatched = null,Object? durationText = freezed,Object? downloadedFile = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ItemDetailsState(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as MediaItem,poster: freezed == poster ? _self.poster : poster // ignore: cast_nullable_to_non_nullable
 as ImageId?,backdrop: freezed == backdrop ? _self.backdrop : backdrop // ignore: cast_nullable_to_non_nullable
@@ -225,7 +231,7 @@ return $default(_that.item,_that.poster,_that.backdrop,_that.seasons,_that.playa
 
 
 class _ItemDetailsState implements ItemDetailsState {
-   _ItemDetailsState({required this.item, required this.poster, required this.backdrop, required final  List<EpisodeGroupState> seasons, required this.playable, required this.isWatched, required this.durationText, required this.downloadedFile}): _seasons = seasons;
+   _ItemDetailsState({required this.item, required this.poster, required this.backdrop, required  List<EpisodeGroupState> seasons, required this.playable, required this.isWatched, required this.durationText, required this.downloadedFile}): _seasons = seasons;
   
 
 @override final  MediaItem item;
@@ -253,16 +259,18 @@ _$ItemDetailsStateCopyWith<_ItemDetailsState> get copyWith => __$ItemDetailsStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemDetailsState&&(identical(other.item, item) || other.item == item)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other._seasons, _seasons)&&(identical(other.playable, playable) || other.playable == playable)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.durationText, durationText) || other.durationText == durationText)&&const DeepCollectionEquality().equals(other.downloadedFile, downloadedFile));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemDetailsState&&(identical(other.item, item) || other.item == item)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.seasons, _seasons)&&(identical(other.playable, playable) || other.playable == playable)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.durationText, durationText) || other.durationText == durationText)&&const DeepCollectionEquality().equals(other.downloadedFile, downloadedFile));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,item,poster,backdrop,const DeepCollectionEquality().hash(_seasons),playable,isWatched,durationText,const DeepCollectionEquality().hash(downloadedFile));
+int get hashCode {
+    return Object.hash(runtimeType,item,poster,backdrop,const DeepCollectionEquality().hash(_seasons),playable,isWatched,durationText,const DeepCollectionEquality().hash(downloadedFile));
+}
 
 @override
 String toString() {
-  return 'ItemDetailsState(item: $item, poster: $poster, backdrop: $backdrop, seasons: $seasons, playable: $playable, isWatched: $isWatched, durationText: $durationText, downloadedFile: $downloadedFile)';
+    return 'ItemDetailsState(item: $item, poster: $poster, backdrop: $backdrop, seasons: $seasons, playable: $playable, isWatched: $isWatched, durationText: $durationText, downloadedFile: $downloadedFile)';
 }
 
 
@@ -333,16 +341,21 @@ $PlayableStateCopyWith<PlayableState> get copyWith => _$PlayableStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayableState&&(identical(other.id, id) || other.id == id)&&(identical(other.seasonIndex, seasonIndex) || other.seasonIndex == seasonIndex)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.caption, caption) || other.caption == caption)&&(identical(other.shouldResume, shouldResume) || other.shouldResume == shouldResume)&&(identical(other.playPosition, playPosition) || other.playPosition == playPosition));
+  final _this = this as PlayableState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayableState&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.seasonIndex, _this.seasonIndex) || other.seasonIndex == _this.seasonIndex)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.caption, _this.caption) || other.caption == _this.caption)&&(identical(other.shouldResume, _this.shouldResume) || other.shouldResume == _this.shouldResume)&&(identical(other.playPosition, _this.playPosition) || other.playPosition == _this.playPosition));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,seasonIndex,progress,caption,shouldResume,playPosition);
+int get hashCode {
+  final _this = this as PlayableState;
+  return Object.hash(runtimeType,_this.id,_this.seasonIndex,_this.progress,_this.caption,_this.shouldResume,_this.playPosition);
+}
 
 @override
 String toString() {
-  return 'PlayableState(id: $id, seasonIndex: $seasonIndex, progress: $progress, caption: $caption, shouldResume: $shouldResume, playPosition: $playPosition)';
+  final _this = this as PlayableState;
+  return 'PlayableState(id: ${_this.id}, seasonIndex: ${_this.seasonIndex}, progress: ${_this.progress}, caption: ${_this.caption}, shouldResume: ${_this.shouldResume}, playPosition: ${_this.playPosition})';
 }
 
 
@@ -371,7 +384,7 @@ class _$PlayableStateCopyWithImpl<$Res>
 /// Create a copy of PlayableState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? seasonIndex = freezed,Object? progress = freezed,Object? caption = freezed,Object? shouldResume = null,Object? playPosition = null,}) {
-  return _then(_self.copyWith(
+  return _then(PlayableState(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,seasonIndex: freezed == seasonIndex ? _self.seasonIndex : seasonIndex // ignore: cast_nullable_to_non_nullable
 as int?,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
@@ -539,16 +552,18 @@ _$PlayableStateCopyWith<_PlayableState> get copyWith => __$PlayableStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayableState&&(identical(other.id, id) || other.id == id)&&(identical(other.seasonIndex, seasonIndex) || other.seasonIndex == seasonIndex)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.caption, caption) || other.caption == caption)&&(identical(other.shouldResume, shouldResume) || other.shouldResume == shouldResume)&&(identical(other.playPosition, playPosition) || other.playPosition == playPosition));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayableState&&(identical(other.id, id) || other.id == id)&&(identical(other.seasonIndex, seasonIndex) || other.seasonIndex == seasonIndex)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.caption, caption) || other.caption == caption)&&(identical(other.shouldResume, shouldResume) || other.shouldResume == shouldResume)&&(identical(other.playPosition, playPosition) || other.playPosition == playPosition));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,seasonIndex,progress,caption,shouldResume,playPosition);
+int get hashCode {
+    return Object.hash(runtimeType,id,seasonIndex,progress,caption,shouldResume,playPosition);
+}
 
 @override
 String toString() {
-  return 'PlayableState(id: $id, seasonIndex: $seasonIndex, progress: $progress, caption: $caption, shouldResume: $shouldResume, playPosition: $playPosition)';
+    return 'PlayableState(id: $id, seasonIndex: $seasonIndex, progress: $progress, caption: $caption, shouldResume: $shouldResume, playPosition: $playPosition)';
 }
 
 
@@ -605,16 +620,21 @@ $EpisodeGroupStateCopyWith<EpisodeGroupState> get copyWith => _$EpisodeGroupStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeGroupState&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.episodes, episodes));
+  final _this = this as EpisodeGroupState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeGroupState&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.episodes, _this.episodes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(episodes));
+int get hashCode {
+  final _this = this as EpisodeGroupState;
+  return Object.hash(runtimeType,_this.name,const DeepCollectionEquality().hash(_this.episodes));
+}
 
 @override
 String toString() {
-  return 'EpisodeGroupState(name: $name, episodes: $episodes)';
+  final _this = this as EpisodeGroupState;
+  return 'EpisodeGroupState(name: ${_this.name}, episodes: ${_this.episodes})';
 }
 
 
@@ -643,7 +663,7 @@ class _$EpisodeGroupStateCopyWithImpl<$Res>
 /// Create a copy of EpisodeGroupState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? episodes = null,}) {
-  return _then(_self.copyWith(
+  return _then(EpisodeGroupState(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,episodes: null == episodes ? _self.episodes : episodes // ignore: cast_nullable_to_non_nullable
 as List<EpisodeState>,
@@ -787,7 +807,7 @@ return $default(_that.name,_that.episodes);case _:
 
 
 class _EpisodeGroupState implements EpisodeGroupState {
-   _EpisodeGroupState({required this.name, required final  List<EpisodeState> episodes}): _episodes = episodes;
+   _EpisodeGroupState({required this.name, required  List<EpisodeState> episodes}): _episodes = episodes;
   
 
 @override final  String name;
@@ -809,16 +829,18 @@ _$EpisodeGroupStateCopyWith<_EpisodeGroupState> get copyWith => __$EpisodeGroupS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeGroupState&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other._episodes, _episodes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeGroupState&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.episodes, _episodes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_episodes));
+int get hashCode {
+    return Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_episodes));
+}
 
 @override
 String toString() {
-  return 'EpisodeGroupState(name: $name, episodes: $episodes)';
+    return 'EpisodeGroupState(name: $name, episodes: $episodes)';
 }
 
 
@@ -871,16 +893,21 @@ $EpisodeStateCopyWith<EpisodeState> get copyWith => _$EpisodeStateCopyWithImpl<E
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeState&&(identical(other.id, id) || other.id == id)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.title, title) || other.title == title));
+  final _this = this as EpisodeState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeState&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.thumbnail, _this.thumbnail) || other.thumbnail == _this.thumbnail)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.isWatched, _this.isWatched) || other.isWatched == _this.isWatched)&&(identical(other.title, _this.title) || other.title == _this.title));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,thumbnail,overview,isWatched,title);
+int get hashCode {
+  final _this = this as EpisodeState;
+  return Object.hash(runtimeType,_this.id,_this.thumbnail,_this.overview,_this.isWatched,_this.title);
+}
 
 @override
 String toString() {
-  return 'EpisodeState(id: $id, thumbnail: $thumbnail, overview: $overview, isWatched: $isWatched, title: $title)';
+  final _this = this as EpisodeState;
+  return 'EpisodeState(id: ${_this.id}, thumbnail: ${_this.thumbnail}, overview: ${_this.overview}, isWatched: ${_this.isWatched}, title: ${_this.title})';
 }
 
 
@@ -909,7 +936,7 @@ class _$EpisodeStateCopyWithImpl<$Res>
 /// Create a copy of EpisodeState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? thumbnail = freezed,Object? overview = freezed,Object? isWatched = null,Object? title = null,}) {
-  return _then(_self.copyWith(
+  return _then(EpisodeState(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,thumbnail: freezed == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
 as ImageId?,overview: freezed == overview ? _self.overview : overview // ignore: cast_nullable_to_non_nullable
@@ -1075,16 +1102,18 @@ _$EpisodeStateCopyWith<_EpisodeState> get copyWith => __$EpisodeStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeState&&(identical(other.id, id) || other.id == id)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.title, title) || other.title == title));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeState&&(identical(other.id, id) || other.id == id)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.isWatched, isWatched) || other.isWatched == isWatched)&&(identical(other.title, title) || other.title == title));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,thumbnail,overview,isWatched,title);
+int get hashCode {
+    return Object.hash(runtimeType,id,thumbnail,overview,isWatched,title);
+}
 
 @override
 String toString() {
-  return 'EpisodeState(id: $id, thumbnail: $thumbnail, overview: $overview, isWatched: $isWatched, title: $title)';
+    return 'EpisodeState(id: $id, thumbnail: $thumbnail, overview: $overview, isWatched: $isWatched, title: $title)';
 }
 
 

@@ -54,7 +54,7 @@ abstract class _$MediaRouteControllerController
   MediaRouteControllerState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<MediaRouteControllerState, MediaRouteControllerState>;
     final element =
@@ -65,6 +65,6 @@ abstract class _$MediaRouteControllerController
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

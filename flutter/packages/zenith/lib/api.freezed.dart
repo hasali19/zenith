@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'api.dart';
@@ -9,6 +9,7 @@ part of 'api.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AccessTokenCopyWith<AccessToken> get copyWith => _$AccessTokenCopyWithImpl<Acce
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccessToken&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.name, name) || other.name == name)&&(identical(other.token, token) || other.token == token));
+  final _this = this as AccessToken;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccessToken&&(identical(other.owner, _this.owner) || other.owner == _this.owner)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.token, _this.token) || other.token == _this.token));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,owner,name,token);
+int get hashCode {
+  final _this = this as AccessToken;
+  return Object.hash(runtimeType,_this.owner,_this.name,_this.token);
+}
 
 @override
 String toString() {
-  return 'AccessToken(owner: $owner, name: $name, token: $token)';
+  final _this = this as AccessToken;
+  return 'AccessToken(owner: ${_this.owner}, name: ${_this.name}, token: ${_this.token})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AccessTokenCopyWithImpl<$Res>
 /// Create a copy of AccessToken
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? owner = null,Object? name = null,Object? token = null,}) {
-  return _then(_self.copyWith(
+  return _then(AccessToken(
 owner: null == owner ? _self.owner : owner // ignore: cast_nullable_to_non_nullable
 as AccessTokenOwner,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccessToken&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.name, name) || other.name == name)&&(identical(other.token, token) || other.token == token));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccessToken&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.name, name) || other.name == name)&&(identical(other.token, token) || other.token == token));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,owner,name,token);
+int get hashCode {
+    return Object.hash(runtimeType,owner,name,token);
+}
 
 @override
 String toString() {
-  return 'AccessToken(owner: $owner, name: $name, token: $token)';
+    return 'AccessToken(owner: $owner, name: $name, token: $token)';
 }
 
 
@@ -284,7 +292,6 @@ as String,
 /// @nodoc
 mixin _$CastConfig {
 
-// ignore: invalid_annotation_target
 @JsonKey(name: 'app_id') String? get appId;
 /// Create a copy of CastConfig
 /// with the given fields replaced by the non-null parameter values.
@@ -298,16 +305,21 @@ $CastConfigCopyWith<CastConfig> get copyWith => _$CastConfigCopyWithImpl<CastCon
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastConfig&&(identical(other.appId, appId) || other.appId == appId));
+  final _this = this as CastConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastConfig&&(identical(other.appId, _this.appId) || other.appId == _this.appId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,appId);
+int get hashCode {
+  final _this = this as CastConfig;
+  return Object.hash(runtimeType,_this.appId);
+}
 
 @override
 String toString() {
-  return 'CastConfig(appId: $appId)';
+  final _this = this as CastConfig;
+  return 'CastConfig(appId: ${_this.appId})';
 }
 
 
@@ -336,7 +348,7 @@ class _$CastConfigCopyWithImpl<$Res>
 /// Create a copy of CastConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? appId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CastConfig(
 appId: freezed == appId ? _self.appId : appId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -482,7 +494,6 @@ class _CastConfig implements CastConfig {
    _CastConfig({@JsonKey(name: 'app_id') required this.appId});
   factory _CastConfig.fromJson(Map<String, dynamic> json) => _$CastConfigFromJson(json);
 
-// ignore: invalid_annotation_target
 @override@JsonKey(name: 'app_id') final  String? appId;
 
 /// Create a copy of CastConfig
@@ -498,16 +509,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastConfig&&(identical(other.appId, appId) || other.appId == appId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastConfig&&(identical(other.appId, appId) || other.appId == appId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,appId);
+int get hashCode {
+    return Object.hash(runtimeType,appId);
+}
 
 @override
 String toString() {
-  return 'CastConfig(appId: $appId)';
+    return 'CastConfig(appId: $appId)';
 }
 
 
@@ -562,16 +575,21 @@ $TranscoderStateCopyWith<TranscoderState> get copyWith => _$TranscoderStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranscoderState&&const DeepCollectionEquality().equals(other.queue, queue));
+  final _this = this as TranscoderState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranscoderState&&const DeepCollectionEquality().equals(other.queue, _this.queue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(queue));
+int get hashCode {
+  final _this = this as TranscoderState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.queue));
+}
 
 @override
 String toString() {
-  return 'TranscoderState(queue: $queue)';
+  final _this = this as TranscoderState;
+  return 'TranscoderState(queue: ${_this.queue})';
 }
 
 
@@ -600,7 +618,7 @@ class _$TranscoderStateCopyWithImpl<$Res>
 /// Create a copy of TranscoderState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? queue = null,}) {
-  return _then(_self.copyWith(
+  return _then(TranscoderState(
 queue: null == queue ? _self.queue : queue // ignore: cast_nullable_to_non_nullable
 as List<TranscoderJob>,
   ));
@@ -743,7 +761,7 @@ return $default(_that.queue);case _:
 @JsonSerializable()
 
 class _TranscoderState implements TranscoderState {
-   _TranscoderState({required final  List<TranscoderJob> queue}): _queue = queue;
+   _TranscoderState({required  List<TranscoderJob> queue}): _queue = queue;
   factory _TranscoderState.fromJson(Map<String, dynamic> json) => _$TranscoderStateFromJson(json);
 
  final  List<TranscoderJob> _queue;
@@ -767,16 +785,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TranscoderState&&const DeepCollectionEquality().equals(other._queue, _queue));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TranscoderState&&const DeepCollectionEquality().equals(other.queue, _queue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_queue));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_queue));
+}
 
 @override
 String toString() {
-  return 'TranscoderState(queue: $queue)';
+    return 'TranscoderState(queue: $queue)';
 }
 
 
@@ -841,9 +861,7 @@ TranscoderJob _$TranscoderJobFromJson(
 /// @nodoc
 mixin _$TranscoderJob {
 
-// ignore: invalid_annotation_target
-@JsonKey(name: 'video_id') int get videoId;// ignore: invalid_annotation_target
-@JsonKey(name: 'item_id') int get itemId;
+@JsonKey(name: 'video_id') int get videoId;@JsonKey(name: 'item_id') int get itemId;
 /// Create a copy of TranscoderJob
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -856,16 +874,21 @@ $TranscoderJobCopyWith<TranscoderJob> get copyWith => _$TranscoderJobCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranscoderJob&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.itemId, itemId) || other.itemId == itemId));
+  final _this = this as TranscoderJob;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TranscoderJob&&(identical(other.videoId, _this.videoId) || other.videoId == _this.videoId)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,videoId,itemId);
+int get hashCode {
+  final _this = this as TranscoderJob;
+  return Object.hash(runtimeType,_this.videoId,_this.itemId);
+}
 
 @override
 String toString() {
-  return 'TranscoderJob(videoId: $videoId, itemId: $itemId)';
+  final _this = this as TranscoderJob;
+  return 'TranscoderJob(videoId: ${_this.videoId}, itemId: ${_this.itemId})';
 }
 
 
@@ -1038,12 +1061,10 @@ return processing(_that.videoId,_that.itemId,_that.progress);case _:
 @JsonSerializable()
 
 class Queued implements TranscoderJob {
-   Queued(@JsonKey(name: 'video_id') this.videoId, @JsonKey(name: 'item_id') this.itemId, {final  String? $type}): $type = $type ?? 'queued';
+   Queued(@JsonKey(name: 'video_id') this.videoId, @JsonKey(name: 'item_id') this.itemId, { String? $type}): $type = $type ?? 'queued';
   factory Queued.fromJson(Map<String, dynamic> json) => _$QueuedFromJson(json);
 
-// ignore: invalid_annotation_target
 @override@JsonKey(name: 'video_id') final  int videoId;
-// ignore: invalid_annotation_target
 @override@JsonKey(name: 'item_id') final  int itemId;
 
 @JsonKey(name: 'state')
@@ -1063,16 +1084,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Queued&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.itemId, itemId) || other.itemId == itemId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is Queued&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.itemId, itemId) || other.itemId == itemId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,videoId,itemId);
+int get hashCode {
+    return Object.hash(runtimeType,videoId,itemId);
+}
 
 @override
 String toString() {
-  return 'TranscoderJob.queued(videoId: $videoId, itemId: $itemId)';
+    return 'TranscoderJob.queued(videoId: $videoId, itemId: $itemId)';
 }
 
 
@@ -1115,12 +1138,10 @@ as int,
 @JsonSerializable()
 
 class Processing implements TranscoderJob {
-   Processing(@JsonKey(name: 'video_id') this.videoId, @JsonKey(name: 'item_id') this.itemId, this.progress, {final  String? $type}): $type = $type ?? 'processing';
+   Processing(@JsonKey(name: 'video_id') this.videoId, @JsonKey(name: 'item_id') this.itemId, this.progress, { String? $type}): $type = $type ?? 'processing';
   factory Processing.fromJson(Map<String, dynamic> json) => _$ProcessingFromJson(json);
 
-// ignore: invalid_annotation_target
 @override@JsonKey(name: 'video_id') final  int videoId;
-// ignore: invalid_annotation_target
 @override@JsonKey(name: 'item_id') final  int itemId;
  final  double progress;
 
@@ -1141,16 +1162,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Processing&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.progress, progress) || other.progress == progress));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is Processing&&(identical(other.videoId, videoId) || other.videoId == videoId)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.progress, progress) || other.progress == progress));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,videoId,itemId,progress);
+int get hashCode {
+    return Object.hash(runtimeType,videoId,itemId,progress);
+}
 
 @override
 String toString() {
-  return 'TranscoderJob.processing(videoId: $videoId, itemId: $itemId, progress: $progress)';
+    return 'TranscoderJob.processing(videoId: $videoId, itemId: $itemId, progress: $progress)';
 }
 
 

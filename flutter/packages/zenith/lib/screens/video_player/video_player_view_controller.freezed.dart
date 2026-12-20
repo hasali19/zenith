@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'video_player_view_controller.dart';
@@ -9,6 +9,7 @@ part of 'video_player_view_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $PlaylistCopyWith<Playlist> get copyWith => _$PlaylistCopyWithImpl<Playlist>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Playlist&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.start, start) || other.start == start));
+  final _this = this as Playlist;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Playlist&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.start, _this.start) || other.start == _this.start));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),start);
+int get hashCode {
+  final _this = this as Playlist;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.start);
+}
 
 @override
 String toString() {
-  return 'Playlist(items: $items, start: $start)';
+  final _this = this as Playlist;
+  return 'Playlist(items: ${_this.items}, start: ${_this.start})';
 }
 
 
@@ -63,7 +69,7 @@ class _$PlaylistCopyWithImpl<$Res>
 /// Create a copy of Playlist
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? start = null,}) {
-  return _then(_self.copyWith(
+  return _then(Playlist(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<MediaItem>,start: null == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
 as int,
@@ -207,7 +213,7 @@ return $default(_that.items,_that.start);case _:
 
 
 class _Playlist implements Playlist {
-   _Playlist({required final  List<MediaItem> items, required this.start}): _items = items;
+   _Playlist({required  List<MediaItem> items, required this.start}): _items = items;
   
 
  final  List<MediaItem> _items;
@@ -229,16 +235,18 @@ _$PlaylistCopyWith<_Playlist> get copyWith => __$PlaylistCopyWithImpl<_Playlist>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Playlist&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.start, start) || other.start == start));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Playlist&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.start, start) || other.start == start));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),start);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),start);
+}
 
 @override
 String toString() {
-  return 'Playlist(items: $items, start: $start)';
+    return 'Playlist(items: $items, start: $start)';
 }
 
 
@@ -291,16 +299,21 @@ $VideoPlayerStateCopyWith<VideoPlayerState> get copyWith => _$VideoPlayerStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VideoPlayerState&&(identical(other.location, location) || other.location == location)&&(identical(other.playlist, playlist) || other.playlist == playlist));
+  final _this = this as VideoPlayerState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VideoPlayerState&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.playlist, _this.playlist) || other.playlist == _this.playlist));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,location,playlist);
+int get hashCode {
+  final _this = this as VideoPlayerState;
+  return Object.hash(runtimeType,_this.location,_this.playlist);
+}
 
 @override
 String toString() {
-  return 'VideoPlayerState(location: $location, playlist: $playlist)';
+  final _this = this as VideoPlayerState;
+  return 'VideoPlayerState(location: ${_this.location}, playlist: ${_this.playlist})';
 }
 
 
@@ -329,7 +342,7 @@ class _$VideoPlayerStateCopyWithImpl<$Res>
 /// Create a copy of VideoPlayerState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? location = null,Object? playlist = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(VideoPlayerState(
 location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as PlaybackLocation,playlist: freezed == playlist ? _self.playlist : playlist // ignore: cast_nullable_to_non_nullable
 as Playlist?,
@@ -501,16 +514,18 @@ _$VideoPlayerStateCopyWith<_VideoPlayerState> get copyWith => __$VideoPlayerStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VideoPlayerState&&(identical(other.location, location) || other.location == location)&&(identical(other.playlist, playlist) || other.playlist == playlist));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VideoPlayerState&&(identical(other.location, location) || other.location == location)&&(identical(other.playlist, playlist) || other.playlist == playlist));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,location,playlist);
+int get hashCode {
+    return Object.hash(runtimeType,location,playlist);
+}
 
 @override
 String toString() {
-  return 'VideoPlayerState(location: $location, playlist: $playlist)';
+    return 'VideoPlayerState(location: $location, playlist: $playlist)';
 }
 
 

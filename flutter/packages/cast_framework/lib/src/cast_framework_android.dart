@@ -125,20 +125,20 @@ class _RemotePlaybackEventsApi implements cast.CastEventsApi {
   _RemotePlaybackEventsApi(this._plugin);
 
   @override
-  void onRoutesChanged(List<cast.MediaRoute?> routes) {
-    _plugin.mediaRouter.routes.value = routes.map((route) => route!).toList();
+  Future<void> onRoutesChanged(List<cast.MediaRoute> routes) async {
+    _plugin.mediaRouter.routes.value = routes;
     _plugin.mediaRouter.selectedRoute.value = _plugin.mediaRouter.routes.value
         .where((route) => route.isSelected)
         .firstOrNull;
   }
 
   @override
-  void onStatusUpdated(cast.MediaStatus? status) {
+  Future<void> onStatusUpdated(cast.MediaStatus? status) async {
     _plugin.remoteMediaClient.mediaStatus.value = status;
   }
 
   @override
-  void onMediaInfoUpdated(cast.MediaInfo? info) {
+  Future<void> onMediaInfoUpdated(cast.MediaInfo? info) async {
     _plugin.remoteMediaClient.mediaInfo.value = info;
   }
 }

@@ -1831,7 +1831,16 @@ class $$DownloadedFilesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$DownloadedFilesTable, DownloadedFile>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DownloadedFilesTable,
+                    DownloadedFile
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2184,7 +2193,16 @@ class $$MediaItemsTableTableManager
                 grandparentIndex: grandparentIndex,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$MediaItemsTable, MediaItem>(table),
+                  BaseReferences<_$AppDatabase, $MediaItemsTable, MediaItem>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2326,7 +2344,16 @@ class $$ServersTableTableManager
                 required String url,
               }) => ServersCompanion.insert(id: id, uuid: uuid, url: url),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ServersTable, Server>(table),
+                  BaseReferences<_$AppDatabase, $ServersTable, Server>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2483,7 +2510,16 @@ class $$VideoUserDataTableTableManager
                 timestamp: timestamp,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$VideoUserDataTable, VideoUserDataData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $VideoUserDataTable,
+                    VideoUserDataData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

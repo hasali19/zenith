@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'home.dart';
@@ -9,6 +9,7 @@ part of 'home.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -24,23 +25,29 @@ $HomeScreenDataCopyWith<HomeScreenData> get copyWith => _$HomeScreenDataCopyWith
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as HomeScreenData;
   properties
     ..add(DiagnosticsProperty('type', 'HomeScreenData'))
-    ..add(DiagnosticsProperty('continueWatching', continueWatching))..add(DiagnosticsProperty('recentMovies', recentMovies))..add(DiagnosticsProperty('recentShows', recentShows))..add(DiagnosticsProperty('offlineItems', offlineItems));
+    ..add(DiagnosticsProperty('continueWatching', _this.continueWatching))..add(DiagnosticsProperty('recentMovies', _this.recentMovies))..add(DiagnosticsProperty('recentShows', _this.recentShows))..add(DiagnosticsProperty('offlineItems', _this.offlineItems));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeScreenData&&const DeepCollectionEquality().equals(other.continueWatching, continueWatching)&&const DeepCollectionEquality().equals(other.recentMovies, recentMovies)&&const DeepCollectionEquality().equals(other.recentShows, recentShows)&&const DeepCollectionEquality().equals(other.offlineItems, offlineItems));
+  final _this = this as HomeScreenData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeScreenData&&const DeepCollectionEquality().equals(other.continueWatching, _this.continueWatching)&&const DeepCollectionEquality().equals(other.recentMovies, _this.recentMovies)&&const DeepCollectionEquality().equals(other.recentShows, _this.recentShows)&&const DeepCollectionEquality().equals(other.offlineItems, _this.offlineItems));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(continueWatching),const DeepCollectionEquality().hash(recentMovies),const DeepCollectionEquality().hash(recentShows),const DeepCollectionEquality().hash(offlineItems));
+int get hashCode {
+  final _this = this as HomeScreenData;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.continueWatching),const DeepCollectionEquality().hash(_this.recentMovies),const DeepCollectionEquality().hash(_this.recentShows),const DeepCollectionEquality().hash(_this.offlineItems));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'HomeScreenData(continueWatching: $continueWatching, recentMovies: $recentMovies, recentShows: $recentShows, offlineItems: $offlineItems)';
+  final _this = this as HomeScreenData;
+  return 'HomeScreenData(continueWatching: ${_this.continueWatching}, recentMovies: ${_this.recentMovies}, recentShows: ${_this.recentShows}, offlineItems: ${_this.offlineItems})';
 }
 
 
@@ -69,7 +76,7 @@ class _$HomeScreenDataCopyWithImpl<$Res>
 /// Create a copy of HomeScreenData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? continueWatching = null,Object? recentMovies = null,Object? recentShows = null,Object? offlineItems = null,}) {
-  return _then(_self.copyWith(
+  return _then(HomeScreenData(
 continueWatching: null == continueWatching ? _self.continueWatching : continueWatching // ignore: cast_nullable_to_non_nullable
 as List<MediaItem>,recentMovies: null == recentMovies ? _self.recentMovies : recentMovies // ignore: cast_nullable_to_non_nullable
 as List<MediaItem>,recentShows: null == recentShows ? _self.recentShows : recentShows // ignore: cast_nullable_to_non_nullable
@@ -215,7 +222,7 @@ return $default(_that.continueWatching,_that.recentMovies,_that.recentShows,_tha
 
 
 class _HomeScreenData with DiagnosticableTreeMixin implements HomeScreenData {
-   _HomeScreenData({required final  List<MediaItem> continueWatching, required final  List<MediaItem> recentMovies, required final  List<MediaItem> recentShows, required final  List<MediaItem> offlineItems}): _continueWatching = continueWatching,_recentMovies = recentMovies,_recentShows = recentShows,_offlineItems = offlineItems;
+   _HomeScreenData({required  List<MediaItem> continueWatching, required  List<MediaItem> recentMovies, required  List<MediaItem> recentShows, required  List<MediaItem> offlineItems}): _continueWatching = continueWatching,_recentMovies = recentMovies,_recentShows = recentShows,_offlineItems = offlineItems;
   
 
  final  List<MediaItem> _continueWatching;
@@ -256,23 +263,25 @@ _$HomeScreenDataCopyWith<_HomeScreenData> get copyWith => __$HomeScreenDataCopyW
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'HomeScreenData'))
     ..add(DiagnosticsProperty('continueWatching', continueWatching))..add(DiagnosticsProperty('recentMovies', recentMovies))..add(DiagnosticsProperty('recentShows', recentShows))..add(DiagnosticsProperty('offlineItems', offlineItems));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeScreenData&&const DeepCollectionEquality().equals(other._continueWatching, _continueWatching)&&const DeepCollectionEquality().equals(other._recentMovies, _recentMovies)&&const DeepCollectionEquality().equals(other._recentShows, _recentShows)&&const DeepCollectionEquality().equals(other._offlineItems, _offlineItems));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeScreenData&&const DeepCollectionEquality().equals(other.continueWatching, _continueWatching)&&const DeepCollectionEquality().equals(other.recentMovies, _recentMovies)&&const DeepCollectionEquality().equals(other.recentShows, _recentShows)&&const DeepCollectionEquality().equals(other.offlineItems, _offlineItems));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_continueWatching),const DeepCollectionEquality().hash(_recentMovies),const DeepCollectionEquality().hash(_recentShows),const DeepCollectionEquality().hash(_offlineItems));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_continueWatching),const DeepCollectionEquality().hash(_recentMovies),const DeepCollectionEquality().hash(_recentShows),const DeepCollectionEquality().hash(_offlineItems));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'HomeScreenData(continueWatching: $continueWatching, recentMovies: $recentMovies, recentShows: $recentShows, offlineItems: $offlineItems)';
+    return 'HomeScreenData(continueWatching: $continueWatching, recentMovies: $recentMovies, recentShows: $recentShows, offlineItems: $offlineItems)';
 }
 
 

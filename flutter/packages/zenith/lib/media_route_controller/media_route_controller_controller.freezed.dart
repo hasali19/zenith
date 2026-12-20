@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'media_route_controller_controller.dart';
@@ -9,6 +9,7 @@ part of 'media_route_controller_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $MediaRouteControllerStateCopyWith<MediaRouteControllerState> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaRouteControllerState&&(identical(other.route, route) || other.route == route)&&(identical(other.mediaStatus, mediaStatus) || other.mediaStatus == mediaStatus)&&(identical(other.mediaInfo, mediaInfo) || other.mediaInfo == mediaInfo));
+  final _this = this as MediaRouteControllerState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaRouteControllerState&&(identical(other.route, _this.route) || other.route == _this.route)&&(identical(other.mediaStatus, _this.mediaStatus) || other.mediaStatus == _this.mediaStatus)&&(identical(other.mediaInfo, _this.mediaInfo) || other.mediaInfo == _this.mediaInfo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,route,mediaStatus,mediaInfo);
+int get hashCode {
+  final _this = this as MediaRouteControllerState;
+  return Object.hash(runtimeType,_this.route,_this.mediaStatus,_this.mediaInfo);
+}
 
 @override
 String toString() {
-  return 'MediaRouteControllerState(route: $route, mediaStatus: $mediaStatus, mediaInfo: $mediaInfo)';
+  final _this = this as MediaRouteControllerState;
+  return 'MediaRouteControllerState(route: ${_this.route}, mediaStatus: ${_this.mediaStatus}, mediaInfo: ${_this.mediaInfo})';
 }
 
 
@@ -63,7 +69,7 @@ class _$MediaRouteControllerStateCopyWithImpl<$Res>
 /// Create a copy of MediaRouteControllerState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? route = freezed,Object? mediaStatus = freezed,Object? mediaInfo = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(MediaRouteControllerState(
 route: freezed == route ? _self.route : route // ignore: cast_nullable_to_non_nullable
 as cast.MediaRoute?,mediaStatus: freezed == mediaStatus ? _self.mediaStatus : mediaStatus // ignore: cast_nullable_to_non_nullable
 as CastMediaStatus?,mediaInfo: freezed == mediaInfo ? _self.mediaInfo : mediaInfo // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ _$MediaRouteControllerStateCopyWith<_MediaRouteControllerState> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaRouteControllerState&&(identical(other.route, route) || other.route == route)&&(identical(other.mediaStatus, mediaStatus) || other.mediaStatus == mediaStatus)&&(identical(other.mediaInfo, mediaInfo) || other.mediaInfo == mediaInfo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaRouteControllerState&&(identical(other.route, route) || other.route == route)&&(identical(other.mediaStatus, mediaStatus) || other.mediaStatus == mediaStatus)&&(identical(other.mediaInfo, mediaInfo) || other.mediaInfo == mediaInfo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,route,mediaStatus,mediaInfo);
+int get hashCode {
+    return Object.hash(runtimeType,route,mediaStatus,mediaInfo);
+}
 
 @override
 String toString() {
-  return 'MediaRouteControllerState(route: $route, mediaStatus: $mediaStatus, mediaInfo: $mediaInfo)';
+    return 'MediaRouteControllerState(route: $route, mediaStatus: $mediaStatus, mediaInfo: $mediaInfo)';
 }
 
 

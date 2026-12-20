@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'media_route_chooser_controller.dart';
@@ -9,6 +9,7 @@ part of 'media_route_chooser_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $MediaRouteChooserStateCopyWith<MediaRouteChooserState> get copyWith => _$MediaR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaRouteChooserState&&const DeepCollectionEquality().equals(other.routes, routes)&&(identical(other.requestedId, requestedId) || other.requestedId == requestedId)&&(identical(other.isConnected, isConnected) || other.isConnected == isConnected));
+  final _this = this as MediaRouteChooserState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaRouteChooserState&&const DeepCollectionEquality().equals(other.routes, _this.routes)&&(identical(other.requestedId, _this.requestedId) || other.requestedId == _this.requestedId)&&(identical(other.isConnected, _this.isConnected) || other.isConnected == _this.isConnected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(routes),requestedId,isConnected);
+int get hashCode {
+  final _this = this as MediaRouteChooserState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.routes),_this.requestedId,_this.isConnected);
+}
 
 @override
 String toString() {
-  return 'MediaRouteChooserState(routes: $routes, requestedId: $requestedId, isConnected: $isConnected)';
+  final _this = this as MediaRouteChooserState;
+  return 'MediaRouteChooserState(routes: ${_this.routes}, requestedId: ${_this.requestedId}, isConnected: ${_this.isConnected})';
 }
 
 
@@ -63,7 +69,7 @@ class _$MediaRouteChooserStateCopyWithImpl<$Res>
 /// Create a copy of MediaRouteChooserState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? routes = null,Object? requestedId = freezed,Object? isConnected = null,}) {
-  return _then(_self.copyWith(
+  return _then(MediaRouteChooserState(
 routes: null == routes ? _self.routes : routes // ignore: cast_nullable_to_non_nullable
 as List<MediaRoute>,requestedId: freezed == requestedId ? _self.requestedId : requestedId // ignore: cast_nullable_to_non_nullable
 as String?,isConnected: null == isConnected ? _self.isConnected : isConnected // ignore: cast_nullable_to_non_nullable
@@ -208,7 +214,7 @@ return $default(_that.routes,_that.requestedId,_that.isConnected);case _:
 
 
 class _MediaRouteChooserState implements MediaRouteChooserState {
-   _MediaRouteChooserState({required final  List<MediaRoute> routes, required this.requestedId, required this.isConnected}): _routes = routes;
+   _MediaRouteChooserState({required  List<MediaRoute> routes, required this.requestedId, required this.isConnected}): _routes = routes;
   
 
  final  List<MediaRoute> _routes;
@@ -231,16 +237,18 @@ _$MediaRouteChooserStateCopyWith<_MediaRouteChooserState> get copyWith => __$Med
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaRouteChooserState&&const DeepCollectionEquality().equals(other._routes, _routes)&&(identical(other.requestedId, requestedId) || other.requestedId == requestedId)&&(identical(other.isConnected, isConnected) || other.isConnected == isConnected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaRouteChooserState&&const DeepCollectionEquality().equals(other.routes, _routes)&&(identical(other.requestedId, requestedId) || other.requestedId == requestedId)&&(identical(other.isConnected, isConnected) || other.isConnected == isConnected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_routes),requestedId,isConnected);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_routes),requestedId,isConnected);
+}
 
 @override
 String toString() {
-  return 'MediaRouteChooserState(routes: $routes, requestedId: $requestedId, isConnected: $isConnected)';
+    return 'MediaRouteChooserState(routes: $routes, requestedId: $requestedId, isConnected: $isConnected)';
 }
 
 

@@ -48,7 +48,7 @@ abstract class _$LoginUserController extends $Notifier<LoginUserState> {
   LoginUserState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<LoginUserState, LoginUserState>;
     final element =
         ref.element
@@ -58,6 +58,6 @@ abstract class _$LoginUserController extends $Notifier<LoginUserState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

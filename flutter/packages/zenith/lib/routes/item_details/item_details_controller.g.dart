@@ -95,7 +95,7 @@ abstract class _$ItemDetailsController
   AsyncValue<ItemDetailsState> build(int id);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<ItemDetailsState>, AsyncValue<ItemDetailsState>>;
@@ -110,6 +110,6 @@ abstract class _$ItemDetailsController
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
