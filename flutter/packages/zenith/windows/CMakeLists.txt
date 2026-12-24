@@ -85,6 +85,13 @@ set(BINARY_NAME plugin_registrar)
 include(flutter/generated_plugins.cmake)
 set(BINARY_NAME zenith_flutter)
 
+# Media Kit only creates extraction targets when the headers aren't cached.
+foreach(archive IN ITEMS LIBMPV ANGLE)
+  if(TARGET media_kit_libs_windows_video_${archive}_EXTRACT)
+    add_dependencies(media_kit_video_plugin media_kit_libs_windows_video_${archive}_EXTRACT)
+  endif()
+endforeach()
+
 # Link the plugin registrar to rust exe.
 corrosion_link_libraries(${BINARY_NAME} plugin_registrar)
 
