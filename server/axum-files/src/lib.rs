@@ -187,7 +187,7 @@ mod tests {
         let content_range = res.headers().get(ContentRange::name());
         assert_eq!(
             content_range,
-            Some(&HeaderValue::from_str(&format!("bytes 10-19/3227")).unwrap())
+            Some(&HeaderValue::from_str("bytes 10-19/3227").unwrap())
         );
 
         let bytes = res

@@ -75,7 +75,7 @@ pub async fn get_named(
         .condition("user_id = ? AND owner = ? AND name = ?")
         .to_sql();
 
-    let token = sqlx::query_as(&sql)
+    let token = sqlx::query_as(sql)
         .bind(user_id)
         .bind(owner)
         .bind(name)

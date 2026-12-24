@@ -113,7 +113,7 @@ pub async fn set_items(conn: &mut WriteConnection, id: i64, items: &[i64]) -> ey
         WHERE collection_id = ? AND item_id NOT IN ({placeholders})
     ");
 
-    sqlx::query_with(&sql, args.into_inner())
+    sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
         .execute(&mut *tx)
         .await?;
 

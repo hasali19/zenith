@@ -61,7 +61,7 @@ pub async fn update_user_data(
         ])
         .to_sql();
 
-    let (position, is_watched, last_watched_at) = sqlx::query_as(&sql)
+    let (position, is_watched, last_watched_at) = sqlx::query_as(sql)
         .bind(media_id)
         .bind(user_id)
         .bind(data.position)

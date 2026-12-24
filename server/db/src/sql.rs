@@ -55,7 +55,7 @@ impl<'a> SelectStatement<'a> {
         self
     }
 
-    pub fn to_sql(&self) -> String {
+    pub fn to_sql(&self) -> sqlx::AssertSqlSafe<String> {
         let mut sql = String::new();
 
         sql.push_str("SELECT ");
@@ -100,7 +100,7 @@ impl<'a> SelectStatement<'a> {
             write!(sql, " LIMIT {limit}").unwrap();
         }
 
-        sql
+        sqlx::AssertSqlSafe(sql)
     }
 }
 
@@ -203,7 +203,7 @@ impl<'a> InsertStatement<'a> {
         self
     }
 
-    pub fn to_sql(&self) -> String {
+    pub fn to_sql(&self) -> sqlx::AssertSqlSafe<String> {
         let mut sql = String::new();
 
         sql.push_str("INSERT INTO ");
@@ -235,7 +235,7 @@ impl<'a> InsertStatement<'a> {
             sql.push_list(returning, |sql, col| sql.push_str(col));
         }
 
-        sql
+        sqlx::AssertSqlSafe(sql)
     }
 }
 
@@ -298,7 +298,7 @@ impl<'a> UpdateStatement<'a> {
         self
     }
 
-    pub fn to_sql(&self) -> String {
+    pub fn to_sql(&self) -> sqlx::AssertSqlSafe<String> {
         let mut sql = String::new();
 
         sql.push_str("UPDATE ");
@@ -319,7 +319,7 @@ impl<'a> UpdateStatement<'a> {
             condition.write_to(&mut sql);
         }
 
-        sql
+        sqlx::AssertSqlSafe(sql)
     }
 }
 

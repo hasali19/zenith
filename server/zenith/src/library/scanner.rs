@@ -120,7 +120,7 @@ impl LibraryScannerImpl {
             .to_sql();
 
         let video_files: Vec<(i64, Utf8PathBuf, i64, MediaItemType)> =
-            sqlx::query_as(&sql).fetch_all(&mut *conn).await?;
+            sqlx::query_as(sql).fetch_all(&mut *conn).await?;
 
         for (id, file_path, scanned_at, item_type) in video_files {
             let video_file_type = match item_type {
@@ -163,7 +163,7 @@ impl LibraryScannerImpl {
             .condition("path IS NOT NULL")
             .to_sql();
 
-        let subtitles: Vec<Utf8PathBuf> = sqlx::query_scalar(&sql).fetch_all(&mut *conn).await?;
+        let subtitles: Vec<Utf8PathBuf> = sqlx::query_scalar(sql).fetch_all(&mut *conn).await?;
 
         for path in subtitles {
             if let Err(e) = tokio::fs::metadata(&path).await
@@ -190,7 +190,7 @@ impl LibraryScannerImpl {
                     .condition("path = ?")
                     .to_sql();
 
-                let id: Option<i64> = sqlx::query_scalar(&sql)
+                let id: Option<i64> = sqlx::query_scalar(sql)
                     .bind(&file_path)
                     .fetch_optional(&mut *conn)
                     .await?;
@@ -214,7 +214,7 @@ impl LibraryScannerImpl {
                     .condition("path = ?")
                     .to_sql();
 
-                let id: Option<i64> = sqlx::query_scalar(&sql)
+                let id: Option<i64> = sqlx::query_scalar(sql)
                     .bind(&sub_path)
                     .fetch_optional(&mut *conn)
                     .await?;
@@ -435,7 +435,7 @@ mod tests {
             .returning(&["id"])
             .to_sql();
 
-        let item_id: i64 = sqlx::query_scalar(&sql)
+        let item_id: i64 = sqlx::query_scalar(sql)
             .bind(MediaItemType::Movie)
             .bind(name)
             .fetch_one(&mut *conn)
@@ -447,7 +447,7 @@ mod tests {
             .returning(&["id"])
             .to_sql();
 
-        let video_id: i64 = sqlx::query_scalar(&sql)
+        let video_id: i64 = sqlx::query_scalar(sql)
             .bind(item_id)
             .bind(path)
             .fetch_one(&mut *conn)

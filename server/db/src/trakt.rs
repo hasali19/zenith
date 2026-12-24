@@ -18,7 +18,7 @@ pub async fn get_user(conn: &mut ReadConnection, user_id: i64) -> eyre::Result<O
         .condition("user_id = ?")
         .to_sql();
 
-    let res = sqlx::query_as(&sql)
+    let res = sqlx::query_as(sql)
         .bind(user_id)
         .fetch_optional(conn)
         .await?;
@@ -61,7 +61,7 @@ pub async fn update_tokens(
         .condition("user_id = ?")
         .to_sql();
 
-    sqlx::query(&sql)
+    sqlx::query(sql)
         .bind(refresh_token)
         .bind(access_token)
         .bind(expires_at)
@@ -82,7 +82,7 @@ pub async fn invalidate_tokens(conn: &mut WriteConnection, user_id: i64) -> eyre
         .condition("user_id = ?")
         .to_sql();
 
-    sqlx::query(&sql).bind(user_id).execute(conn).await?;
+    sqlx::query(sql).bind(user_id).execute(conn).await?;
 
     Ok(())
 }

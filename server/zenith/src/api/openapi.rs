@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 use axum::http::Method;
 use camino::Utf8Path;
 use indexmap::indexmap;
-use markdown::{Block, Span};
+use markdown::mdast::Node;
 use openapiv3::*;
 use regex::Regex;
 use speq::RouteSpec;
@@ -74,23 +74,21 @@ fn build_route_spec(
     route: RouteSpec,
     types: &HashMap<Cow<'static, str>, TypeDecl>,
 ) -> Option<Operation> {
-    let summary = route
-        .doc
-        .map(|doc| markdown::tokenize(&doc))
-        .unwrap_or_default()
-        .into_iter()
-        .by_ref()
-        .find_map(|block| {
-            let spans = match block {
-                Block::Paragraph(spans) => spans,
-                _ => return None,
-            };
+    let summary = route.doc.and_then(|doc| {
+        let Node::Root(root) = markdown::to_mdast(&doc, &Default::default()).ok()? else {
+            return None;
+        };
 
-            match spans.into_iter().next() {
-                Some(Span::Text(text)) => Some(text),
+        root.children.into_iter().find_map(|node| {
+            let Node::Paragraph(paragraph) = node else {
+                return None;
+            };
+            match paragraph.children.into_iter().next() {
+                Some(Node::Text(text)) => Some(text.value),
                 _ => None,
             }
-        });
+        })
+    });
 
     let mut operation = Operation::default();
 

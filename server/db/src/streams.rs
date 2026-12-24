@@ -73,7 +73,7 @@ pub async fn update_video_stream_by_index(
         .condition("video_id = ? AND stream_index = ?")
         .to_sql();
 
-    sqlx::query(&sql)
+    sqlx::query(sql)
         .bind(stream.crop_x1)
         .bind(stream.crop_x2)
         .bind(stream.crop_y1)
@@ -156,7 +156,7 @@ pub async fn remove_except(
         WHERE video_id = ? AND stream_index NOT IN ({placeholders})"
     );
 
-    sqlx::query_with(&sql, args.into_inner())
+    sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
         .execute(conn)
         .await?;
 

@@ -64,7 +64,7 @@ impl MediaLibrary {
             .returning(&["id"])
             .to_sql();
 
-        let video_id = sqlx::query_scalar(&sql)
+        let video_id = sqlx::query_scalar(sql)
             .bind(media_id)
             .bind(path)
             .bind(duration)

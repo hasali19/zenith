@@ -42,7 +42,7 @@ pub async fn execute(conn: &mut WriteConnection) -> eyre::Result<()> {
 
             let sql = format!("UPDATE media_items SET {column} = ? WHERE id = ?");
 
-            sqlx::query(&sql)
+            sqlx::query(sqlx::AssertSqlSafe(sql.as_str()))
                 .bind(id)
                 .bind(item_id)
                 .execute(&mut *conn)

@@ -185,7 +185,7 @@ impl MediaLibrary {
             .condition("e.item_type = ? AND e.id NOT IN (SELECT item_id FROM video_files)")
             .to_sql();
 
-        let episodes: Vec<(i64, u32, u32, String)> = sqlx::query_as(&sql)
+        let episodes: Vec<(i64, u32, u32, String)> = sqlx::query_as(sql)
             .bind(MediaItemType::Episode)
             .fetch_all(&mut *conn)
             .await?;
@@ -255,7 +255,7 @@ async fn get_show_id_by_path(
         .condition("path = ?")
         .to_sql();
 
-    let id = sqlx::query_scalar(&sql)
+    let id = sqlx::query_scalar(sql)
         .bind(path)
         .fetch_optional(conn)
         .await?;

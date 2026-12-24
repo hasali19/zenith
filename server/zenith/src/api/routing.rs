@@ -27,7 +27,9 @@ pub fn router(state: App) -> axum::Router<()> {
         .route_layer(auth_middleware)
         .layer(
             ServiceBuilder::new()
-                .layer(Extension(QsQueryConfig::new(5, false)))
+                .layer(Extension(
+                    QsQueryConfig::new().config(serde_qs::Config::new().use_form_encoding(true)),
+                ))
                 .layer(middleware::from_fn(error_handler))
                 .layer(
                     CorsLayer::new()

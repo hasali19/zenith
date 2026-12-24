@@ -217,11 +217,7 @@ pub async fn get_image_for_item(
 }
 
 async fn get_img_path(url: &str, cache_dir: &Utf8Path) -> ApiResult<Utf8PathBuf> {
-    let hash = {
-        let mut hasher = Sha256::new();
-        hasher.update(url);
-        format!("{:x}", hasher.finalize())
-    };
+    let hash = hex::encode(Sha256::digest(url));
 
     let cached_path = cache_dir
         .join("images")

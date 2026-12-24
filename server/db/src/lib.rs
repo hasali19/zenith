@@ -87,14 +87,16 @@ impl Db {
             .map(|t| Transaction(t, PhantomData))
     }
 
-    pub async fn backup(&self) -> sqlx::Result<Vec<u8>> {
-        let file = tokio::task::spawn_blocking(NamedTempFile::new)
-            .await
-            .unwrap()?;
+    pub async fn backup(&self) -> eyre::Result<Vec<u8>> {
+        let file = tokio::task::spawn_blocking(NamedTempFile::new).await??;
 
         let path = file.path();
 
-        sqlx::query(&format!("VACUUM INTO {path:?}"))
+        sqlx::query("VACUUM INTO ?")
+            .bind(
+                path.to_str()
+                    .ok_or_else(|| eyre::eyre!("backup path is not valid UTF-8"))?,
+            )
             .execute(&mut *self.acquire().await?)
             .await?;
 
@@ -227,20 +229,20 @@ impl<'c, T: Send> Executor<'c> for &'c mut Connection<T> {
         self.0.fetch_optional(query)
     }
 
-    fn prepare_with<'e, 'q: 'e>(
+    fn prepare_with<'e>(
         self,
-        sql: &'q str,
+        sql: sqlx::SqlStr,
         parameters: &'e [SqliteTypeInfo],
-    ) -> BoxFuture<'e, sqlx::Result<SqliteStatement<'q>>>
+    ) -> BoxFuture<'e, sqlx::Result<SqliteStatement>>
     where
         'c: 'e,
     {
         self.0.prepare_with(sql, parameters)
     }
 
-    fn describe<'e, 'q: 'e>(
+    fn describe<'e>(
         self,
-        sql: &'q str,
+        sql: sqlx::SqlStr,
     ) -> BoxFuture<'e, sqlx::Result<sqlx::Describe<Self::Database>>>
     where
         'c: 'e,
@@ -274,20 +276,20 @@ impl<'c, T: Send> Executor<'c> for &'c mut Transaction<'c, T> {
         self.0.fetch_optional(query)
     }
 
-    fn prepare_with<'e, 'q: 'e>(
+    fn prepare_with<'e>(
         self,
-        sql: &'q str,
+        sql: sqlx::SqlStr,
         parameters: &'e [SqliteTypeInfo],
-    ) -> BoxFuture<'e, sqlx::Result<SqliteStatement<'q>>>
+    ) -> BoxFuture<'e, sqlx::Result<SqliteStatement>>
     where
         'c: 'e,
     {
         self.0.prepare_with(sql, parameters)
     }
 
-    fn describe<'e, 'q: 'e>(
+    fn describe<'e>(
         self,
-        sql: &'q str,
+        sql: sqlx::SqlStr,
     ) -> BoxFuture<'e, sqlx::Result<sqlx::Describe<Self::Database>>>
     where
         'c: 'e,

@@ -357,7 +357,7 @@ async fn refresh_tv_show_metadata(
 
     let metadata = tmdb.get_tv_show(key).await?;
 
-    let date_fmt = format_description::parse("[year]-[month]-[day]")?;
+    let date_fmt = format_description::parse_borrowed::<1>("[year]-[month]-[day]")?;
     let first_air_date = metadata
         .first_air_date
         .and_then(|date| Date::parse(&date, &date_fmt).ok())

@@ -13,7 +13,7 @@ pub async fn create(conn: &mut WriteConnection, person: NewPerson<'_>) -> eyre::
         .returning(&["id"])
         .to_sql();
 
-    let id = sqlx::query_scalar(&sql)
+    let id = sqlx::query_scalar(sql)
         .bind(person.tmdb_id)
         .bind(person.name)
         .bind(person.profile.map(|img| img.to_string()))
@@ -33,7 +33,7 @@ pub async fn get_by_tmdb_id_or_create(
         .condition("tmdb_id = ?")
         .to_sql();
 
-    let id = sqlx::query_scalar(&sql)
+    let id = sqlx::query_scalar(sql)
         .bind(tmdb_id)
         .fetch_optional(&mut *conn)
         .await?;

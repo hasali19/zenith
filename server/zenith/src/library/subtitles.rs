@@ -24,7 +24,7 @@ impl MediaLibrary {
 
         let search_path = path.parent().unwrap().join(meta.name);
 
-        let video_id: Option<i64> = sqlx::query_scalar(&sql)
+        let video_id: Option<i64> = sqlx::query_scalar(sql)
             .bind(search_path)
             .fetch_optional(&mut *transaction)
             .await?;

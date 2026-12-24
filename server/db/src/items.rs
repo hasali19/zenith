@@ -384,7 +384,7 @@ pub async fn query(conn: &mut ReadConnection, query: Query<'_>) -> eyre::Result<
         .limit(query.limit)
         .to_sql();
 
-    let mut items: Vec<MediaItem> = sqlx::query_as_with(&sql, args.clone().into_inner())
+    let mut items: Vec<MediaItem> = sqlx::query_as_with(sql, args.clone().into_inner())
         .fetch_all(&mut *conn)
         .await?;
 
@@ -397,7 +397,7 @@ pub async fn query(conn: &mut ReadConnection, query: Query<'_>) -> eyre::Result<
         .condition(&condition)
         .to_sql();
 
-    let mut genres = sqlx::query_as_with::<_, (i64, String), _>(&sql, args.clone().into_inner())
+    let mut genres = sqlx::query_as_with::<_, (i64, String), _>(sql, args.clone().into_inner())
         .fetch_all(&mut *conn)
         .await?
         .into_iter()
@@ -427,7 +427,7 @@ pub async fn query(conn: &mut ReadConnection, query: Query<'_>) -> eyre::Result<
         .order_by(&["c.idx"])
         .to_sql();
 
-    let mut cast = sqlx::query_as_with::<_, CastMemberRow, _>(&sql, args.into_inner())
+    let mut cast = sqlx::query_as_with::<_, CastMemberRow, _>(sql, args.into_inner())
         .fetch_all(&mut *conn)
         .await?
         .into_iter()
@@ -460,7 +460,7 @@ pub async fn query(conn: &mut ReadConnection, query: Query<'_>) -> eyre::Result<
         .condition(&condition)
         .to_sql();
 
-    let mut streams = sqlx::query_as_with(&sql, args.clone().into_inner())
+    let mut streams = sqlx::query_as_with(sql, args.clone().into_inner())
         .fetch_all(&mut *conn)
         .await?
         .into_iter()
@@ -471,7 +471,7 @@ pub async fn query(conn: &mut ReadConnection, query: Query<'_>) -> eyre::Result<
         .condition(&condition)
         .to_sql();
 
-    let mut subtitles = sqlx::query_as_with(&sql, args.clone().into_inner())
+    let mut subtitles = sqlx::query_as_with(sql, args.clone().into_inner())
         .fetch_all(&mut *conn)
         .await?
         .into_iter()
@@ -512,7 +512,7 @@ pub async fn get_continue_watching(
     //   "currently watching" range
     // - for each show, we grab the last episode that was watched; if that episode
     //   was finished, then we instead get the next episode if it exists
-    let mut sql = "
+    let sql = "
         SELECT id, position_updated_at FROM (
             SELECT m.id AS id, u.position_updated_at AS position_updated_at FROM movies AS m
             JOIN video_files AS v ON v.item_id = m.id
@@ -546,14 +546,12 @@ pub async fn get_continue_watching(
         )
         WHERE id IS NOT NULL
         ORDER BY position_updated_at DESC
-    ".to_owned();
+        LIMIT COALESCE(?2, -1)
+    ";
 
-    if let Some(limit) = limit {
-        write!(sql, "LIMIT {limit}").unwrap();
-    }
-
-    let media_ids = sqlx::query_scalar(&sql)
+    let media_ids = sqlx::query_scalar(sql)
         .bind(user_id)
+        .bind(limit)
         .fetch_all(&mut *conn)
         .await?;
 
@@ -574,7 +572,7 @@ pub async fn get_recently_added_movies(
         .limit(30)
         .to_sql();
 
-    let movie_ids = sqlx::query_scalar(&sql)
+    let movie_ids = sqlx::query_scalar(sql)
         .bind(user_id)
         .fetch_all(&mut *conn)
         .await?;
@@ -606,7 +604,7 @@ pub async fn get_recently_updated_shows(
         .limit(30)
         .to_sql();
 
-    let show_ids = sqlx::query_scalar(&sql)
+    let show_ids = sqlx::query_scalar(sql)
         .bind(user_id)
         .fetch_all(conn)
         .await?;
@@ -655,7 +653,7 @@ pub async fn get_video_user_data_for_items(
         .condition(&format!("v.item_id IN ({})", sql::Placeholders(ids.len())))
         .to_sql();
 
-    let results = sqlx::query_as_with(&sql, args.into_inner())
+    let results = sqlx::query_as_with(sql, args.into_inner())
         .fetch_all(conn)
         .await?;
 
@@ -700,9 +698,11 @@ pub async fn get_collection_user_data_for_items(
         GROUP BY v.grandparent_id
     ");
 
-    Ok(sqlx::query_as_with(&sql, args.into_inner())
+    let results = sqlx::query_as_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
         .fetch_all(conn)
-        .await?)
+        .await?;
+
+    Ok(results)
 }
 
 #[derive(Debug, Default)]
@@ -800,7 +800,7 @@ pub async fn update_metadata(
 
     let mut tx = conn.begin().await?;
 
-    sqlx::query_with(&sql, args.into_inner())
+    sqlx::query_with(sql, args.into_inner())
         .execute(&mut *tx)
         .await?;
 
@@ -824,9 +824,10 @@ pub async fn update_metadata(
                 RETURNING (id)
             ");
 
-            let genre_ids: Vec<i64> = sqlx::query_scalar_with(&sql, args.into_inner())
-                .fetch_all(&mut *tx)
-                .await?;
+            let genre_ids: Vec<i64> =
+                sqlx::query_scalar_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
+                    .fetch_all(&mut *tx)
+                    .await?;
 
             genre_ids
         } else {
@@ -851,7 +852,7 @@ pub async fn update_metadata(
             VALUES {placeholders}
         ");
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await
             .wrap_err_with(|| eyre!("query failed: {sql}"))?;
@@ -868,7 +869,7 @@ pub async fn update_metadata(
             WHERE item_id = ? AND genre_id NOT IN ({placeholders})
         ");
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await?;
     }
@@ -898,7 +899,7 @@ pub async fn update_metadata(
                 character = excluded.character
         ");
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await
             .wrap_err_with(|| eyre!("query failed: {sql}"))?;
@@ -915,7 +916,7 @@ pub async fn update_metadata(
             WHERE item_id = ? AND person_id NOT IN ({placeholders})
         ");
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await?;
     }
@@ -945,7 +946,7 @@ pub async fn update_metadata(
                 job = excluded.job
         ");
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await?;
 
@@ -969,7 +970,7 @@ pub async fn update_metadata(
 
         sql += ")";
 
-        sqlx::query_with(&sql, args.into_inner())
+        sqlx::query_with(sqlx::AssertSqlSafe(sql.as_str()), args.into_inner())
             .execute(&mut *tx)
             .await?;
     }

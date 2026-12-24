@@ -31,7 +31,7 @@ pub async fn get(conn: &mut ReadConnection, id: &str) -> eyre::Result<Option<Ima
         .condition("id = ?")
         .to_sql();
 
-    let image = sqlx::query_as(&sql)
+    let image = sqlx::query_as(sql)
         .bind(id)
         .fetch_optional(&mut *conn)
         .await?;
@@ -52,7 +52,7 @@ pub async fn get_or_create(
         .condition("image_type = ? AND source_type = ? AND source = ?")
         .to_sql();
 
-    let id = sqlx::query_scalar(&sql)
+    let id = sqlx::query_scalar(sql)
         .bind(image_type)
         .bind(source_type)
         .bind(source)
@@ -69,7 +69,7 @@ pub async fn get_or_create(
         .values(&["?", "?", "?", "?"])
         .to_sql();
 
-    sqlx::query(&sql)
+    sqlx::query(sql)
         .bind(&id)
         .bind(image_type)
         .bind(source_type)

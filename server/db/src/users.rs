@@ -14,7 +14,7 @@ pub async fn create(conn: &mut WriteConnection, user: NewUser<'_>) -> eyre::Resu
         .returning(&["id"])
         .to_sql();
 
-    let id = sqlx::query_scalar(&sql)
+    let id = sqlx::query_scalar(sql)
         .bind(user.username)
         .bind(user.password_hash)
         .fetch_one(conn)
@@ -34,7 +34,7 @@ const SELECT_COLS: &[&str] = &["id", "username", "password_hash"];
 
 pub async fn get_all(conn: &mut ReadConnection) -> eyre::Result<Vec<User>> {
     let sql = sql::select("users").columns(SELECT_COLS).to_sql();
-    sqlx::query_as(&sql)
+    sqlx::query_as(sql)
         .fetch_all(conn)
         .await
         .map_err(Into::into)
@@ -46,7 +46,7 @@ pub async fn get_by_id(conn: &mut ReadConnection, id: i64) -> eyre::Result<Optio
         .condition("id = ?")
         .to_sql();
 
-    sqlx::query_as(&sql)
+    sqlx::query_as(sql)
         .bind(id)
         .fetch_optional(conn)
         .await
@@ -62,7 +62,7 @@ pub async fn get_by_username(
         .condition("username = ?")
         .to_sql();
 
-    let user = sqlx::query_as(&sql)
+    let user = sqlx::query_as(sql)
         .bind(username)
         .fetch_optional(conn)
         .await?;

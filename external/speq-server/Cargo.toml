@@ -1,0 +1,42 @@
+# Build the pinned Speq sources with the same axum-extra and serde_qs types
+# as the server until the submodule updates its dependency requirements.
+[package]
+name = "speq"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+http = "1.2"
+inventory = "0.3"
+speq-macros = { path = "../speq/speq-macros" }
+
+[dependencies.axum]
+version = "0.8"
+default-features = false
+optional = true
+
+[dependencies.axum-extra]
+version = "0.12"
+default-features = false
+optional = true
+
+[dependencies.camino]
+version = "1"
+optional = true
+
+[dependencies.serde_qs]
+version = "1"
+optional = true
+
+[features]
+axum = ["dep:axum", "speq-macros/axum"]
+axum-json = ["axum", "axum/json"]
+camino = ["dep:camino"]
+serde_qs-axum = ["axum", "serde_qs/axum"]
+
+axum-extra = ["axum", "dep:axum-extra"]
+axum-extra-cookie = ["axum-extra", "axum-extra/cookie"]
+axum-extra-cookie-private = ["axum-extra", "axum-extra/cookie-private"]
+
+[lib]
+path = "../speq/speq/src/lib.rs"

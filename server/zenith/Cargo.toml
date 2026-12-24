@@ -25,7 +25,7 @@ axum = { workspace = true, features = [
     "tokio",
     "tower-log",
 ] }
-axum-extra = { workspace = true, features = ["cookie-private"] }
+axum-extra = { workspace = true, features = ["cookie-private", "routing"] }
 axum-files = { path = "../axum-files" }
 bytes = { workspace = true }
 camino = { workspace = true, features = ["serde1", "sqlx-sqlite"] }
@@ -33,6 +33,7 @@ color-eyre = { workspace = true }
 db = { path = "../db" }
 eyre = { workspace = true }
 futures = { workspace = true }
+hex = { workspace = true }
 hyper = { workspace = true }
 hyper-util = { workspace = true }
 indexmap = { workspace = true }
@@ -43,7 +44,7 @@ notify = { workspace = true }
 openapiv3 = { workspace = true }
 rand = { workspace = true }
 regex = { workspace = true }
-reqwest = { workspace = true, features = ["json", "rustls-tls"] }
+reqwest = { workspace = true, features = ["json", "rustls"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 serde_qs = { workspace = true, features = ["axum"] }
@@ -51,7 +52,7 @@ serde_yaml = { workspace = true }
 sha2 = { workspace = true }
 sqlx = { workspace = true, features = [
     "macros",
-    "runtime-tokio-rustls",
+    "runtime-tokio",
     "sqlite",
 ] }
 tap.workspace = true
