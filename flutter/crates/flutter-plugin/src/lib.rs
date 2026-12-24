@@ -10,7 +10,7 @@ pub use flutter_windows_sys as sys;
 #[doc(hidden)]
 pub use flutter_windows_sys::FlutterDesktopPluginRegistrarRef;
 #[doc(hidden)]
-pub use paste::paste;
+pub use pastey::paste;
 
 pub trait FlutterDesktopPlugin {
     fn register_with_registrar(registrar: &registrar::FlutterDesktopPluginRegistrar);

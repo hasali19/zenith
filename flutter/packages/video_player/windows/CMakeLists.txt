@@ -30,10 +30,12 @@ add_dependencies(_cargo-build_video_player flutter flutter_assemble)
 # List of absolute paths to libraries that should be bundled with the plugin.
 # This list could contain prebuilt libraries, or libraries created by an
 # external build triggered from this build file.
+file(TO_CMAKE_PATH "$ENV{MPV_DIR}" MPV_DIR)
+file(TO_CMAKE_PATH "$ENV{ANGLE_BIN_DIR}" ANGLE_BIN_DIR)
 set(video_player_bundled_libraries
   $<TARGET_FILE:video_player-shared>
-  $ENV{MPV_DIR}/libmpv-2.dll
-  $ENV{ANGLE_BIN_DIR}/libEGL.dll
-  $ENV{ANGLE_BIN_DIR}/libGLESv2.dll
+  "${MPV_DIR}/libmpv-2.dll"
+  "${ANGLE_BIN_DIR}/libEGL.dll"
+  "${ANGLE_BIN_DIR}/libGLESv2.dll"
   PARENT_SCOPE
 )

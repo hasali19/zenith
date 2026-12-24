@@ -18,8 +18,8 @@ fn main() {
         .to_string();
 
     let bindings = bindings.replace(
-        "extern \"C\" {",
-        "#[link(name = \"libmpv-2\", kind = \"raw-dylib\")] extern \"C\" {",
+        "unsafe extern \"C\" {",
+        "#[link(name = \"libmpv-2\", kind = \"raw-dylib\")] unsafe extern \"C\" {",
     );
 
     let out_path = PathBuf::from(env::var("OUT_DIR").unwrap()).join("bindings.rs");
