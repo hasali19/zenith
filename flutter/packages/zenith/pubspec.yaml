@@ -95,7 +95,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   # TODO: Should be able to remove once auto_route_generator supports analyzer >= 14
-  analyzer: ">=14.4.0 <14.5.0"
+  analyzer: "<14.9.0"
   auto_route_generator: ^10.7.0
   build_runner: ^2.15.2
   drift_dev: ^2.30.0
