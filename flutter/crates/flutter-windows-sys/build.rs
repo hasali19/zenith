@@ -19,6 +19,7 @@ fn main() {
     let bindings = bindgen::builder()
         .header(header.to_str().unwrap())
         .allowlist_function(r"Flutter\w+")
+        .derive_default(true)
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate()
         .unwrap();

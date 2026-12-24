@@ -1,7 +1,6 @@
 use std::env;
 use std::ffi::CString;
 use std::mem::transmute;
-use std::ptr::null;
 
 use flutter_desktop_messenger::FlutterDesktopMessenger;
 use flutter_windows_sys::{
@@ -38,11 +37,9 @@ impl FlutterDesktopViewController {
             assets_path: w!("data\\flutter_assets").as_ptr(),
             icu_data_path: w!("data\\icudtl.dat").as_ptr(),
             aot_library_path: w!("data\\app.so").as_ptr(),
-            dart_entrypoint: null(),
             dart_entrypoint_argc: args.len() as i32,
             dart_entrypoint_argv: argv.as_mut_ptr(),
-            gpu_preference: 0,
-            ui_thread_policy: 0,
+            ..Default::default()
         };
 
         let engine = unsafe { FlutterDesktopEngineCreate(&engine_properties) };
