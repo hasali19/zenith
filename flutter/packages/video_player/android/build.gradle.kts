@@ -2,7 +2,7 @@ group = "dev.hasali.zenith.video_player"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.4.20"
+    val kotlinVersion = "2.5.0"
     repositories {
         google()
         mavenCentral()
