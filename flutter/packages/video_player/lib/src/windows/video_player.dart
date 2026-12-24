@@ -1,7 +1,6 @@
 import 'dart:ffi';
 
 import 'package:ffi/ffi.dart';
-import 'package:flion/flion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -11,101 +10,37 @@ import 'ffi.dart';
 const _channel = MethodChannel('video_player');
 
 class VideoPlayerWindows extends VideoPlayerPlatform {
-  static DynamicLibrary? _lib;
+  static final _lib = DynamicLibrary.open('video_player.dll');
 
   static void registerWith() {
     VideoPlayerPlatform.instance = VideoPlayerWindows();
-    try {
-      _lib = DynamicLibrary.open('video_player.dll');
-    } catch (e) {
-      print('Could not open video_player.dll');
-    }
   }
 
   @override
   Future<VideoController> createController({
     Map<String, String>? headers,
   }) async {
-    VideoPlayerSymbolLoader loader;
-    if (_lib case DynamicLibrary lib) {
-      loader = <T extends NativeType>(name) => lib.lookup<T>(name);
-    } else {
-      final procs = await _channel.invokeMapMethod('getProcs');
-      loader = <T extends NativeType>(name) =>
-          Pointer.fromAddress(procs![name]);
-    }
-
-    final procs = VideoPlayerProcs(loader);
-
-    final controller = VideoControllerWindows(procs);
-    await controller.init(headers, _lib == null);
+    final controller = VideoControllerWindows(VideoPlayerProcs(_lib.lookup));
+    await controller.init(headers);
     return controller;
   }
 
   @override
   Widget buildView(VideoController controller) {
     if (controller is VideoControllerWindows) {
-      final surface = controller.surface;
-      if (surface is _TextureSurface) {
-        return Texture(textureId: surface.textureId);
-      } else if (surface is _FlionPlatformViewSurface) {
-        return FlionPlatformView(controller: surface.controller);
-      }
-      throw Exception('Unknow surface type: $surface');
+      return Texture(
+        textureId: controller.procs.getTextureId(controller.surface),
+      );
     } else {
       throw ArgumentError.value(controller, 'controller');
     }
   }
 }
 
-abstract class VideoSurface {
-  int get textureId;
-
-  Future<void> preDestroy();
-  Future<void> postDestroy();
-}
-
-class _TextureSurface implements VideoSurface {
-  final int surface;
-  final VideoPlayerProcs procs;
-
-  const _TextureSurface(this.surface, this.procs);
-
-  @override
-  int get textureId => procs.getTextureId(surface);
-
-  @override
-  Future<void> preDestroy() async {
-    await _channel.invokeMethod('destroyVideoSurface', {'surface': surface});
-  }
-
-  @override
-  Future<void> postDestroy() async {}
-}
-
-class _FlionPlatformViewSurface implements VideoSurface {
-  final FlionPlatformViewController controller;
-
-  const _FlionPlatformViewSurface(this.controller);
-
-  @override
-  int get textureId => 0;
-
-  @override
-  Future<void> preDestroy() async {}
-
-  @override
-  Future<void> postDestroy() async {
-    controller.dispose();
-  }
-}
-
-enum PlayerMsgKind { durationChanged, pausedChanged, idleChanged, videoEnded }
-
 class VideoControllerWindows extends VideoController with ChangeNotifier {
   final VideoPlayerProcs procs;
 
-  late final VideoSurface surface;
+  late final int surface;
   late final int player;
   late final _SubtitleStyleOptions _subtitleStyle;
 
@@ -221,9 +156,8 @@ class VideoControllerWindows extends VideoController with ChangeNotifier {
   void dispose() {
     super.dispose();
     Future.microtask(() async {
-      await surface.preDestroy();
+      await _channel.invokeMethod('destroyVideoSurface', {'surface': surface});
       await _channel.invokeMethod('destroyPlayer', {'player': player});
-      await surface.postDestroy();
     });
   }
 
@@ -237,7 +171,7 @@ class VideoControllerWindows extends VideoController with ChangeNotifier {
   @override
   double get playbackSpeed => _playbackSpeed;
 
-  Future<void> init(Map<String, String>? headers, bool isFlion) async {
+  Future<void> init(Map<String, String>? headers) async {
     player = await _channel.invokeMethod('createPlayer');
 
     if (headers != null) {
@@ -256,16 +190,9 @@ class VideoControllerWindows extends VideoController with ChangeNotifier {
       calloc.free(pHeaders);
     }
 
-    if (isFlion) {
-      final viewController = FlionPlatformViewController();
-      await viewController.init(type: 'video', args: player);
-      surface = _FlionPlatformViewSurface(viewController);
-    } else {
-      final surfaceId = await _channel.invokeMethod('createVideoSurface', {
-        'player': player,
-      });
-      surface = _TextureSurface(surfaceId, procs);
-    }
+    surface = await _channel.invokeMethod('createVideoSurface', {
+      'player': player,
+    });
 
     _subtitleStyle = _SubtitleStyleOptions(
       procs: procs,

@@ -5,7 +5,7 @@ members = [
     "packages/zenith/windows/runner",
     "packages/video_player",
 ]
-exclude = ["windows/flutter", "packages/zenith/flion"]
+exclude = ["windows/flutter"]
 
 [workspace.dependencies]
 flutter-desktop-messenger = { path = "crates/flutter-desktop-messenger" }
