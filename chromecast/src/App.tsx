@@ -1,5 +1,5 @@
-import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
-import { isDev } from "solid-js/web";
+import { createEffect, createSignal, onSettled, Show } from "solid-js";
+import { isDev } from "@solidjs/web";
 import { CastMediaPlayer } from "./CastMediaPlayer";
 
 const MESSAGE_CHANNEL = "urn:x-cast:dev.hasali.zenith";
@@ -48,7 +48,7 @@ export default function App() {
   const [isPlaybackActive, setPlaybackActive] = createSignal(false);
   const [focusedItemId, setFocusedItemId] = createSignal<number | null>(null);
 
-  onMount(async () => {
+  onSettled(() => {
     const context = cast.framework.CastReceiverContext.getInstance();
     const playerManager = context.getPlayerManager();
 
@@ -122,11 +122,9 @@ export default function App() {
       }
     }, 5000);
 
-    onCleanup(() => {
-      clearInterval(timer);
-    });
-
     context.start();
+
+    return () => clearInterval(timer);
   });
 
   const [item, setItem] = createSignal<any>();
@@ -138,23 +136,24 @@ export default function App() {
     }
   };
 
-  createEffect(async () => {
-    const serverConfig = config();
-    if (!serverConfig) {
-      return;
+  createEffect(
+    () => {
+      const server = config()?.baseUrl;
+      const id = focusedItemId();
+      return server && id ? `${server}/api/items/${id}?token=${token()}` : null;
+    },
+    (url) => {
+      if (!url) return;
+      const controller = new AbortController();
+      fetch(url, { signal: controller.signal })
+        .then((res) => res.json())
+        .then((data) => setItem(data))
+        .catch((error) => {
+          if (!controller.signal.aborted) console.error(error);
+        });
+      return () => controller.abort();
     }
-
-    const id = focusedItemId();
-    if (!id) {
-      return;
-    }
-
-    const url = `${serverConfig.baseUrl}/api/items/${id}?token=${token()}`;
-    const res = await fetch(url);
-    const json = await res.json();
-
-    setItem(json);
-  });
+  );
 
   const imageUrl = (id: number, width: number) =>
     `${config()?.baseUrl}/api/images/${id}?token=${token()}&width=${width}`;
@@ -208,7 +207,7 @@ export default function App() {
               "object-position": "center",
               "object-fit": "cover",
             }}
-            onload={(e) => {
+            onLoad={(e) => {
               const target = e.target as HTMLImageElement;
               target.style.opacity = "1";
             }}
@@ -238,7 +237,7 @@ export default function App() {
               opacity: 0,
               transition: "opacity 300ms ease",
             }}
-            onload={(e) => {
+            onLoad={(e) => {
               const target = e.target as HTMLImageElement;
               target.style.opacity = "1";
             }}
@@ -250,7 +249,7 @@ export default function App() {
           </div>
         </div>
         <img
-          src="/chromecast-receiver/zenith_full_dark.png"
+          src={import.meta.env.BASE_URL + "zenith_full_dark.png"}
           style={{
             position: "absolute",
             top: 0,
