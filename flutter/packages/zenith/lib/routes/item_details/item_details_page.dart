@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cast_framework/cast_framework.dart' show CastFrameworkPlatform;
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sized_context/sized_context.dart';
 import 'package:sliver_tools/sliver_tools.dart';
 import 'package:zenith/api.dart';

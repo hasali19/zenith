@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cast_framework/cast_framework.dart' hide MediaType;
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zenith/api.dart';
 import 'package:zenith/constants.dart';
 import 'package:zenith/image.dart';

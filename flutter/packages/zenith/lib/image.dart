@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:dio_image_provider/dio_image_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zenith/api.dart';
 
 final _transparentImage = base64Decode(

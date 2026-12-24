@@ -365,12 +365,11 @@ packages:
   dynamic_color:
     dependency: transitive
     description:
-      path: "packages/dynamic_color"
-      ref: HEAD
-      resolved-ref: "83d7f1d72e9647f275262ca3bbd573668ea6b47f"
-      url: "https://github.com/hasali19/material-foundation-flutter-packages.git"
-    source: git
-    version: "1.7.0"
+      name: dynamic_color
+      sha256: "869b3bce0100eb519768ecd71c0111f0b5ea679f5f62e1f59c49d80067e730c5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.0"
   expandable:
     dependency: transitive
     description:

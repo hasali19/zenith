@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zenith/router.dart';
 import 'package:zenith/routes/login/login_controller.dart';
 import 'package:zenith/routes/login_user/login_user_view.dart';

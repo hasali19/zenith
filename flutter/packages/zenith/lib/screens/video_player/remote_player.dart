@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:cast_framework/cast_framework.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart' as video_player;
 import 'package:zenith/api.dart' as api;
 import 'package:zenith/constants.dart';

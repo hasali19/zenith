@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart' show VideoController;
 import 'package:zenith/screens/video_player/subtitles.dart';
 import 'package:zenith/window.dart';

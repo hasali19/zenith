@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart' as mk;
 import 'package:media_kit_video/media_kit_video.dart' as mkv;
 
@@ -12,7 +12,11 @@ class VideoPlayerLinux extends VideoPlayerPlatform {
   @override
   Widget buildView(VideoController controller) {
     if (controller is _VideoControllerLinux) {
-      return mkv.Video(controller: controller._controller);
+      // Remove the bridge once media_kit_video controls use material_ui.
+      // ignore: deprecated_member_use
+      return MaterialUiCompatibilityBridge(
+        child: mkv.Video(controller: controller._controller),
+      );
     } else {
       throw ArgumentError();
     }
