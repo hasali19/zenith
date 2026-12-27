@@ -23,7 +23,7 @@ features = ["dynamic"]
 path = "../../crates/mpv-sys"
 
 [dependencies.windows]
-version = "0.52"
+version = "0.101"
 features = [
     "Foundation",
     "Media",

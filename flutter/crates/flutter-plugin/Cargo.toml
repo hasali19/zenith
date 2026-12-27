@@ -12,5 +12,5 @@ flutter-windows-sys = { path = "../flutter-windows-sys" }
 pastey = "0.2"
 
 [dependencies.windows]
-version = "0.52.0"
+version = "0.101.0"
 features = ["Win32_Foundation"]
