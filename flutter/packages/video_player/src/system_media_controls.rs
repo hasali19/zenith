@@ -1,5 +1,5 @@
 use windows::core::{h, HSTRING};
-use windows::Foundation::{EventRegistrationToken, TypedEventHandler};
+use windows::Foundation::TypedEventHandler;
 use windows::Media::{
     MediaPlaybackStatus, MediaPlaybackType, SystemMediaTransportControls,
     SystemMediaTransportControlsButtonPressedEventArgs,
@@ -10,18 +10,21 @@ use windows::Win32::UI::WindowsAndMessaging::{GetAncestor, GA_ROOT};
 
 pub struct SystemMediaControls {
     controls: SystemMediaTransportControls,
-    button_handler: Option<EventRegistrationToken>,
+    button_handler: Option<i64>,
 }
 
 impl SystemMediaControls {
     pub fn set_button_handler(
         &mut self,
-        mut f: impl FnMut(&SystemMediaTransportControlsButtonPressedEventArgs) -> windows::core::Result<()>
+        f: impl Fn(&SystemMediaTransportControlsButtonPressedEventArgs) -> windows::core::Result<()>
             + Send
+            + Sync
             + 'static,
     ) {
-        let handler =
-            TypedEventHandler::new(move |_, event: &Option<_>| f(event.as_ref().unwrap()));
+        let handler = TypedEventHandler::<
+            SystemMediaTransportControls,
+            SystemMediaTransportControlsButtonPressedEventArgs,
+        >::new(move |_, event| f(event.ok()?));
 
         let token = self.controls.ButtonPressed(&handler).unwrap();
 

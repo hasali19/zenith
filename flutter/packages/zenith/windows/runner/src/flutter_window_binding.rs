@@ -1,3 +1,4 @@
+use flutter_desktop_messenger::FlutterDesktopMessenger;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
@@ -7,21 +8,28 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 use crate::flutter_windows::FlutterDesktopViewController;
 
-pub struct FlutterWindowBinding<'a> {
+pub struct FlutterWindowBinding {
     window: HWND,
-    _view_controller: &'a FlutterDesktopViewController,
+    // Unregister callbacks before destroying the Flutter engine.
+    pub messenger: FlutterDesktopMessenger,
+    // The subclass callback needs a stable address even when the binding moves.
+    _view_controller: Box<FlutterDesktopViewController>,
 }
 
-impl<'a> FlutterWindowBinding<'a> {
+impl FlutterWindowBinding {
+    pub fn window(&self) -> HWND {
+        self.window
+    }
+
     #[must_use = "this should usually stay alive until the application exits"]
     pub fn new(
-        view_controller: &FlutterDesktopViewController,
+        view_controller: Box<FlutterDesktopViewController>,
         window: HWND,
     ) -> FlutterWindowBinding {
         let view_window = view_controller.view().hwnd();
 
         unsafe {
-            SetParent(view_window, window);
+            let _ = SetParent(view_window, Some(window));
 
             let mut rect = RECT::default();
             GetClientRect(window, &mut rect).unwrap();
@@ -36,26 +44,29 @@ impl<'a> FlutterWindowBinding<'a> {
             )
             .unwrap();
 
-            SetFocus(view_window);
+            let _ = SetFocus(Some(view_window));
 
             SetWindowSubclass(
                 window,
                 Some(subclass_proc),
                 424242,
-                view_controller as *const FlutterDesktopViewController as usize,
-            );
+                view_controller.as_ref() as *const FlutterDesktopViewController as usize,
+            )
+            .ok()
+            .unwrap();
         }
 
         FlutterWindowBinding {
             window,
+            messenger: view_controller.engine().create_messenger(),
             _view_controller: view_controller,
         }
     }
 }
 
-impl<'a> Drop for FlutterWindowBinding<'a> {
+impl Drop for FlutterWindowBinding {
     fn drop(&mut self) {
-        unsafe { RemoveWindowSubclass(self.window, Some(subclass_proc), 424242) };
+        let _ = unsafe { RemoveWindowSubclass(self.window, Some(subclass_proc), 424242) };
     }
 }
 
@@ -91,7 +102,7 @@ unsafe extern "system" fn subclass_proc(
             return LRESULT(0);
         }
         WM_ACTIVATE => {
-            SetFocus(view_controller.view().hwnd());
+            let _ = SetFocus(Some(view_controller.view().hwnd()));
             return LRESULT(0);
         }
         WM_FONTCHANGE => view_controller.engine().reload_system_fonts(),

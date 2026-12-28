@@ -12,10 +12,10 @@ flutter-windows-sys.workspace = true
 map-macro = "0.3.0"
 raw-window-handle = "0.6"
 rfd = { version = "0.18", default-features = false }
-winit = "0.29"
+winit = "0.30"
 
 [dependencies.windows]
-version = "0.52"
+workspace = true
 features = [
     "Win32_Foundation",
     "Win32_System_LibraryLoader",

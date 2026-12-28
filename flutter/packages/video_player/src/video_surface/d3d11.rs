@@ -21,7 +21,7 @@ impl D3d11Context {
             D3D11CreateDevice(
                 None,
                 D3D_DRIVER_TYPE_HARDWARE,
-                None,
+                Default::default(),
                 D3D11_CREATE_DEVICE_FLAG::default(),
                 None,
                 D3D11_SDK_VERSION,
