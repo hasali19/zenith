@@ -30,7 +30,7 @@ class EpisodesList extends StatelessWidget {
       children: [
         for (final (index, group) in groups.indexed)
           _EpisodesListInner(
-            expanded: initialExpanded == index,
+            initiallyExpanded: initialExpanded == index,
             group: group,
             onEpisodePressed: onEpisodePressed,
           ),
@@ -41,12 +41,12 @@ class EpisodesList extends StatelessWidget {
 }
 
 class _EpisodesListInner extends StatefulWidget {
-  final bool expanded;
+  final bool initiallyExpanded;
   final EpisodeGroupState group;
   final void Function(EpisodeState) onEpisodePressed;
 
   const _EpisodesListInner({
-    required this.expanded,
+    required this.initiallyExpanded,
     required this.group,
     required this.onEpisodePressed,
   });
@@ -58,22 +58,10 @@ class _EpisodesListInner extends StatefulWidget {
 class _EpisodesListInnerState extends State<_EpisodesListInner> {
   final controller = ScrollController();
 
-  late bool _expanded;
+  late bool _expanded = widget.initiallyExpanded;
 
   EpisodeGroupState get _group => widget.group;
   List<EpisodeState> get _episodes => widget.group.episodes;
-
-  @override
-  void initState() {
-    super.initState();
-    _expanded = widget.expanded;
-  }
-
-  @override
-  void didUpdateWidget(covariant _EpisodesListInner oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _expanded = widget.expanded;
-  }
 
   @override
   Widget build(BuildContext context) {
