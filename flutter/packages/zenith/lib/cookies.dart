@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,10 +7,7 @@ CookieJar _createCookieJar() {
   if (kIsWeb) {
     return _StubCookieJar();
   } else {
-    final storage = kDebugMode && Platform.isWindows
-        ? FileStorage()
-        : _SecureCookieStorage();
-    return PersistCookieJar(storage: storage);
+    return PersistCookieJar(storage: _SecureCookieStorage());
   }
 }
 
