@@ -33,7 +33,7 @@ jobs:
           dart run pigeon --input pigeons/cast.dart
         working-directory: flutter
 
-      - uses: infotroph/tree-is-clean@v1
+      - uses: infotroph/tree-is-clean@v2.0.0
         with:
           check_untracked: true
 
