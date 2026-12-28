@@ -11,6 +11,6 @@ impl FlutterDesktopView {
     }
 
     pub fn hwnd(&self) -> HWND {
-        HWND(unsafe { FlutterDesktopViewGetHWND(self.ptr) } as isize)
+        HWND(unsafe { FlutterDesktopViewGetHWND(self.ptr) }.cast())
     }
 }

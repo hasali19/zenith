@@ -114,6 +114,6 @@ pub struct FlutterDesktopView {
 
 impl FlutterDesktopView {
     pub fn hwnd(&self) -> HWND {
-        HWND(unsafe { FlutterDesktopViewGetHWND(self.view) } as isize)
+        HWND(unsafe { FlutterDesktopViewGetHWND(self.view) }.cast())
     }
 }

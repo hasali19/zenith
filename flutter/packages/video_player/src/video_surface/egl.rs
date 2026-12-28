@@ -1,12 +1,10 @@
-use std::ffi::c_void;
 use std::sync::Arc;
 
 use egl::ClientBuffer;
 use khronos_egl as egl;
-use libloading::Library;
-use windows::core::ComInterface;
 use windows::Win32::Graphics::Direct3D11::ID3D11Texture2D;
 use windows::Win32::Graphics::Dxgi::IDXGIResource;
+use windows::core::Interface;
 
 type EglInstance = egl::DynamicInstance<egl::EGL1_5>;
 
@@ -22,8 +20,7 @@ unsafe impl Sync for EglContext {}
 
 impl EglContext {
     pub fn new() -> Result<EglContext, Box<dyn std::error::Error>> {
-        let lib = unsafe { Library::new("libEGL.dll")? };
-        let egl = unsafe { EglInstance::load_required_from(lib)? };
+        let egl = unsafe { EglInstance::load_required_from_filename("libEGL.dll")? };
 
         let display = unsafe {
             egl.get_platform_display(
@@ -86,7 +83,7 @@ impl EglContext {
         ];
 
         let texture_handle = unsafe { texture.cast::<IDXGIResource>()?.GetSharedHandle()? };
-        let client_buffer = unsafe { ClientBuffer::from_ptr(texture_handle.0 as *mut c_void) };
+        let client_buffer = unsafe { ClientBuffer::from_ptr(texture_handle.0) };
 
         const EGL_D3D_TEXTURE_2D_SHARE_HANDLE_ANGLE: u32 = 0x3200;
         let surface = self.egl.create_pbuffer_from_client_buffer(

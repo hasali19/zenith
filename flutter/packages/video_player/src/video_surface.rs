@@ -14,7 +14,7 @@ use flutter_plugin::texture_registrar::{
     FlutterDesktopGpuSurfaceType, FlutterDesktopTextureInfo, FlutterDesktopTextureRegistrar,
 };
 use libloading::Library;
-use windows::core::ComInterface;
+use windows::core::Interface;
 use windows::Win32::Graphics::Direct3D11::ID3D11Texture2D;
 use windows::Win32::Graphics::Dxgi::IDXGIResource;
 
