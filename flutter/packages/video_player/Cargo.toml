@@ -10,7 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 gl = "0.14"
-libloading = "0.8"
+libloading = "0.9"
 
 [dependencies.flutter-plugin]
 path = "../../crates/flutter-plugin"
