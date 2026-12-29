@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
+        id: flutter
         with:
           channel: stable
 
@@ -50,6 +51,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      # Restored on every branch but only saved from main, since caches saved on
+      # other branches can't be shared and would eat into the repo's cache quota.
+      - uses: actions/cache/restore@v6
+        id: gradle-cache
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-${{ steps.flutter.outputs.VERSION }}-${{ hashFiles('flutter/pubspec.lock', 'flutter/packages/**/*.gradle.kts', 'flutter/packages/**/gradle.properties', 'flutter/packages/**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-android-${{ steps.flutter.outputs.VERSION }}-
+            gradle-android-
 
       - run: |
           echo $ANDROID_KEYSTORE | base64 -d > keystore.jks
@@ -66,6 +80,19 @@ jobs:
         with:
           name: zenith-flutter-android
           path: flutter/packages/zenith/build/app/outputs/flutter-apk/app-*-release.apk
+
+      - name: Stop Gradle daemon
+        if: github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'
+        run: ./gradlew --stop
+        working-directory: flutter/packages/zenith/android
+
+      - uses: actions/cache/save@v6
+        if: github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
   build_linux:
     runs-on: ubuntu-latest
