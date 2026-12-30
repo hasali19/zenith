@@ -62,7 +62,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEYSTORE_PATH: ../../keystore.jks
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zenith-flutter-android
           path: flutter/packages/zenith/build/app/outputs/flutter-apk/app-*-release.apk
@@ -85,7 +85,7 @@ jobs:
           flutter build linux --build-number=$GITHUB_RUN_NUMBER --dart-define=GIT_COMMIT_HASH=$GIT_COMMIT_HASH
         working-directory: flutter/packages/zenith
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zenith-flutter-linux
           path: flutter/packages/zenith/build/linux/x64/release/bundle
@@ -99,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: zenith-flutter-linux
           path: flutter/flatpak/zenith-flutter-linux
@@ -127,7 +127,7 @@ jobs:
           flutter build web --wasm --build-number=$GITHUB_RUN_NUMBER --dart-define=GIT_COMMIT_HASH=$GIT_COMMIT_HASH --dart-define=DEFAULT_SERVER=
         working-directory: flutter/packages/zenith
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zenith-flutter-web
           path: flutter/packages/zenith/build/web
@@ -142,7 +142,7 @@ jobs:
       - name: Checkout git repo
         uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: zenith-flutter-web
           path: zenith-flutter-web
@@ -186,7 +186,7 @@ jobs:
       - build_flatpak
       - build_web
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           pattern: "!*.dockerbuild"
